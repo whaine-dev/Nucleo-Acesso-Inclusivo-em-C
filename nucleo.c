@@ -1,0 +1,69 @@
+#include <stdio.h>
+
+int main(void){ 
+
+    int op;
+    abre_arquivo();
+
+    do{ 
+        cabec();
+        printf("\n\nOpcoes: \n\n\n");
+        printf(" 1- Cadastrar solicitação\n\n");
+        printf(" 2- Editar solicitação\n\n");
+        printf(" 3- Remover Solicitação\n\n");
+        printf(" 4- Listagem geral\n\n");
+        printf(" 5- Listagem por tipo de necessidade\n\n");
+        printf(" 6- Listagem por categoria de atendimento\n\n");
+        printf(" 7- Listagem por prioridade\n\n");
+        printf(" 8- Listagem por status\n\n");
+        printf(" 9- Consultar indicadores\n\n");
+        printf(" 0- Sair\n\n");
+        linha();
+
+        printf("\nInforme a opcao desejada: ");
+        scanf("%d", &op);
+
+        switch(op){ 
+        case 1: 
+            inserir(); 
+            break;
+
+        case 2: 
+            alterar(); 
+            break;
+
+        case 3: 
+            remover(); 
+            break;
+
+        case 4: 
+            break;
+
+        case 5: 
+            break;
+
+        case 6:
+            break;
+
+        case 7:
+            break;
+        
+        case 8:
+            break;
+        
+        case 9:
+            break;
+
+
+        case 0:
+            break;
+        
+        default: 
+            printf("\n\n\aOpcão invalida!");
+            break;
+    }
+
+    } while (op != 0);
+
+return 0;
+}
