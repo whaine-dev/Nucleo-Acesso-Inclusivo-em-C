@@ -1,5 +1,13 @@
 #include <stdio.h>
 
+void abre_arquivo(void) { 
+   pnucleo = fopen("nucleo.txt", "r+b");
+    if (pnucleo == NULL) {
+        pnucleo = fopen("nucleo.txt", "w+b");
+    }
+
+}
+
 int main(void){ 
 
     int op;
