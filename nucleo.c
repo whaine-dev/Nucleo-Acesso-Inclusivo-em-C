@@ -1,5 +1,20 @@
 #include <stdio.h>
 
+void linha(void){
+    int i;  
+
+    for (i=1; i<=40; i++) {
+        printf("=");
+    }
+    
+}
+
+void cabec(void) { 
+    linha();
+    printf(" Nucleo de Acessibilidade ");
+    linha();
+}
+
 void abre_arquivo(void) { 
    pnucleo = fopen("nucleo.txt", "r+b");
     if (pnucleo == NULL) {
