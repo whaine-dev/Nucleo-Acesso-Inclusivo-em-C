@@ -1,5 +1,25 @@
 #include <stdio.h>
 
+typedef struct{ 
+    int cod; //Código da solicitação
+    char nome[100]; //Nome da pessoa solicitante
+    int mat; //matricula
+    int idade; //idade
+    int tipoN; //tipo da necessidade
+    char recurso[100]; //Recurso/adaptação solicitada
+    char curso[100]; //Setor/curso relacionado
+    char dataAbertda[11]; //Data de abertura
+    int prioridade; //Prioridade (1-baixa/2-média/3-alta)
+    char categoria[100]; //Categoria(s) de atendimento
+    int status; //Status (1 a 5)
+    char obs[200]; //Observação do andamento:
+
+} nucleo;
+
+FILE *pnucleo;
+
+nucleo nucleoAux, nucleoNulo;
+
 void linha(void){
     int i;  
 
