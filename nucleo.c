@@ -78,6 +78,86 @@ void remover(void) {
     } while (resp ==1);
 }
 
+void alterar(void) { 
+    int matalt, conf, resp, posicao;
+
+    do { 
+        cabec();
+        printf("\n\nAlterar dados do paciente\n\n\n");
+        printf("Matricula que deseja alterar a media: ");
+        scanf("%d", &matalt);
+
+        posicao = procura(matalt);
+
+        if (posicao == -1) {
+            printf("\nCliente, não encontrado!!");
+        } else { 
+            mostre(posicao);
+            printf("\n\nAlterar a media do aluno(1-sim/0-não)? ");
+            scanf("%d", &conf);
+
+            if (conf == 1) { 
+                printf("\nDigite os novos dados do cliente\n\n");
+                printf("Digite o código: ");
+                scanf("%d", &nucleoAux.cod);
+                getchar();
+
+                printf("Novo nome: ");
+                fgets(nucleoAux.nome, 100, stdin);
+
+                printf("Nova matricula: ");
+                scanf("%d", &nucleoAux.mat);
+
+                printf("Nova idade: ");
+                scanf("%d", &nucleoAux.idade);
+
+                printf("Novo tipo de necessidade: ");
+                scanf("%d", &nucleoAux.tipoN);
+                getchar();
+
+                printf("Nova adaptação solicitada: ");
+                fgets(nucleoAux.recurso, 100, stdin);
+
+                printf("Novo curso relacionado: ");
+                fgets(nucleoAux.curso, 100, stdin);
+
+                printf("Nova data de abertura: ");
+                fgets(nucleoAux.dataAbertda, 11, stdin);
+
+                printf("Novo tipo de prioridade\n");
+                printf("\n1-baixa");
+                printf("2-média\n");
+                printf("3-alta\n");
+                printf("\nEscolha o tipo de Prioridade: ");
+                scanf("%d", &nucleoAux.prioridade);
+                getchar();
+
+                printf("Nova Categoria de atendimento: ");
+                fgets(nucleoAux.categoria, 100, stdin);
+
+                printf("Status 1 a 5: ");
+                scanf("%d", &nucleoAux.status);
+                getchar();
+
+                printf("Observação do andamento: ");
+                fgets(nucleoAux.obs, 200, stdin);
+
+                printf("\nMedia alterada com sucesso! \n\n");
+                fseek(pnucleo, posicao * sizeof(nucleo), SEEK_SET);
+                fwrite(&nucleoAux, sizeof(nucleo), 1, pnucleo);
+                mostre(posicao);
+            } else {
+                printf("\n\nAlteração cancelada!\n\n");
+            }
+
+        }
+        printf("\n\nDeseja alterar outro (1-sim/0-nao)? ");
+        scanf("%d", &resp);
+
+    }while (resp ==1);
+
+}
+
 
 /*=====================================================================*/
 
