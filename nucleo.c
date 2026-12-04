@@ -1,18 +1,18 @@
 #include <stdio.h>
 
 typedef struct{ 
-    int cod; //Código da solicitação
-    char nome[100]; //Nome da pessoa solicitante
-    int mat; //matricula
-    int idade; //idade
-    int tipoN; //tipo da necessidade
-    char recurso[100]; //Recurso/adaptação solicitada
-    char curso[100]; //Setor/curso relacionado
-    char dataAbertda[11]; //Data de abertura
-    int prioridade; //Prioridade (1-baixa/2-média/3-alta)
-    char categoria[100]; //Categoria(s) de atendimento
-    int status; //Status (1 a 5)
-    char obs[200]; //Observação do andamento:
+    int cod; 
+    char nome[100]; 
+    int mat; 
+    int idade; 
+    int tipoN; 
+    char recurso[100]; 
+    char curso[100]; 
+    char dataAbertda[11]; 
+    int prioridade; 
+    char categoria[100]; 
+    int status; 
+    char obs[200];
 
 } nucleo;
 
@@ -42,6 +42,44 @@ void abre_arquivo(void) {
     }
 
 }
+
+void remover(void) { 
+    int matrem, conf, resp, posicao;
+
+    nucleoNulo.cod = 0;
+
+    do{ 
+        cabec();
+        printf("\n\nRemover Cliente\n\n\n");
+        printf("Digite o Código do cliente ");
+        scanf("%d", &matrem);
+        posicao = procura(matrem);
+
+        if (posicao == -1)
+        printf("\nCliente não encontrado!!");
+
+        else { 
+            mostre(posicao);
+            printf("\n\nDeseja remover o Cliente(1-sim/0-nao)? ");
+            scanf("%d", &conf);
+
+            if (conf == 1){ 
+                fseek(pnucleo,posicao*sizeof(nucleo),SEEK_SET);
+                fwrite ( &nucleoNulo,sizeof(nucleo), 1, pnucleo);
+                printf("\n\nCliente removido com sucesso!");
+            }
+                else
+                printf("\nRemocão cancelada!");
+        }
+
+        printf("\n\n\nDeseja remover outro(1-sim/0-nao)? ");
+        scanf("%d", &resp);
+
+    } while (resp ==1);
+}
+
+
+/*=====================================================================*/
 
 int main(void){ 
 
