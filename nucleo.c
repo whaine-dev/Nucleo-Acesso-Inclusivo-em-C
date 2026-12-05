@@ -43,6 +43,12 @@ void abre_arquivo(void) {
 
 }
 
+void mostre(int pos) {
+ 
+    fseek(pnucleo, pos*sizeof(nucleo), SEEK_SET);
+    fread(&nucleoAux, sizeof(nucleo), 1, pnucleo);
+}
+
 void remover(void) { 
     int matrem, conf, resp, posicao;
 
