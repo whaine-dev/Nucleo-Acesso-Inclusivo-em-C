@@ -78,6 +78,25 @@ void remover(void) {
     } while (resp ==1);
 }
 
+int procura(int cod) {
+ 
+    int proc = 0;
+ 
+    rewind(pnucleo);
+    fread(&nucleoAux, sizeof(nucleo), 1, pnucleo);
+ 
+    while (feof(pnucleo) == 0) {
+ 
+        if (nucleoAux.cod != 0 && nucleoAux.cod == cod) {
+            return proc;
+        } else {
+            fread(&nucleoAux, sizeof(nucleo), 1,pnucleo);
+            proc++;
+        }
+    }
+    return -1;
+}
+
 void alterar(void) { 
     int matalt, conf, resp, posicao;
 
