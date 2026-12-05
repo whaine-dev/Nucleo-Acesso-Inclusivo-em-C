@@ -43,6 +43,116 @@ void abre_arquivo(void) {
 
 }
 
+void inserir(void) {
+
+    int rep, rep2;
+
+    do {
+        printf("\nDigite o codigo da solicitacao: ");
+        scanf("%d", &nucleoAux.cod);
+        getchar();
+
+        printf("Digite o nome da pessoa solicitante: ");
+        fgets(nucleoAux.nome, 100, stdin);
+
+        printf("Digite sua matricula ou identificador institucional (0 caso nao tenha): ");
+        scanf("%d", &nucleoAux.mat);
+        getchar();
+
+        printf("Digite sua idade: ");
+        scanf("%d", &nucleoAux.idade);
+        getchar();
+
+        do {
+            printf("\nTipo de necessidade de acessibilidade:\n");
+            printf("1 - Mobilidade\n");
+            printf("2 - Visual\n");
+            printf("3 - Auditiva\n");
+            printf("4 - Intelectual/Aprendizagem\n");
+            printf("5 - Comunicacao\n");
+            printf("6 - Outra\n\n");
+
+            printf("Escolha uma opcao: ");
+            scanf("%d", &nucleoAux.tipoN);
+            getchar();
+
+            if(nucleoAux.tipoN <=0 || nucleoAux.tipoN >=7) {
+                printf("Opição invalida, Tente novamente!\n\n");
+            }
+
+        } while (nucleoAux.tipoN < 1 || nucleoAux.tipoN > 6);
+
+        printf("\nRecurso ou adaptacao solicitada: ");
+        fgets(nucleoAux.recurso, 100, stdin);
+
+        printf("Setor/curso relacionado: ");
+        fgets(nucleoAux.curso, 100, stdin);
+
+        printf("Data de abertura (DD/MM/AAAA): ");
+        fgets(nucleoAux.dataAbertda, 11, stdin);
+
+        do {
+            printf("\nPrioridade:\n");
+            printf("1 - Baixa\n");
+            printf("2 - Media\n");
+            printf("3 - Alta\n");
+
+            printf("Escolha a prioridade: ");
+            scanf("%d", &nucleoAux.prioridade);
+
+            if(nucleoAux.prioridade <=0 || nucleoAux.prioridade >=7) {
+                printf("Opição invalida, Tente novamente\n\n!");
+            }
+
+        } while (nucleoAux.prioridade < 1 || nucleoAux.prioridade > 3);
+
+        do {
+            printf("\n\nCategoria de atendimento\n");
+            printf("1 - Tecnologia assistiva\n");
+            printf("2 - Acessibilidade Física\n");
+            printf("3 - Material Acessível\n");
+            printf("4 - Comunicação Acessível\n");
+            printf("5 - Adaptação Pedagógica\n");
+            printf("6 - Atendimento Especializado\n\n");
+            printf("Escolha a Categotia:");
+            scanf("%d", &nucleoAux.categoria);
+
+            if(nucleoAux.categoria <=0 || nucleoAux.categoria >=7) {
+                printf("Opição invalida, Tente novamente!\n\n");
+            }
+
+        } while(nucleoAux.categoria < 1 || nucleoAux.categoria > 6);
+
+        do {
+            printf("\n\nStatus 1 a 5");
+            printf("1 - Recebida\n");
+            printf("2 - Em análise\n");
+            printf("3 - Em atedimento\n");
+            printf("4 - Concluído\n");
+            printf("5 - Indeferida\n\n");
+            printf("Escolha o Status: ");
+            scanf("%d", &nucleoAux.status);
+            getchar();
+
+            if(nucleoAux.status <= 0 || nucleoAux.status >= 7) {
+                printf("Opição invalida, Tente Novamente!\n\n");
+            }
+        }while (nucleoAux.status < 1 || nucleoAux.status > 5);
+
+        printf("Observação do andamento: ");
+        fgets(nucleoAux.obs, 200, stdin);
+        
+        fseek(pnucleo, 0, SEEK_END);
+        fwrite(&nucleoAux, sizeof(nucleo), 1, pnucleo);
+
+        printf("\nSolicitacao cadastrada com sucesso!\n");
+        printf("\nDeseja cadastrar outra solicitacao? (1-sim/0-nao): ");
+        scanf("%d", &rep);
+
+    } while (rep == 1);
+
+}
+
 void mostre(int pos) {
  
     fseek(pnucleo, pos*sizeof(nucleo), SEEK_SET);
