@@ -352,6 +352,30 @@ void alterar(void) {
     } while (rep == 1);
 }
 
+void prioridade(){
+    rewind(pnucleo);       
+
+    linhatabela();
+    printf("| %-7s | %-30s | %-11s | %-18s |\n", "COD", "NOME", "MATRÌCULA", "PRIORIDADE");
+    linhatabela();
+
+    while (fread(&nucleoAux, sizeof(nucleo), 1, pnucleo) == 1) {
+        if (nucleoAux.cod != 0) {
+            if (nucleoAux.prioridade == 1) {
+                printf("| %-7d | %-30.30s | %-10d | %-18s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Prioridade Baixa");
+            } else if (nucleoAux.prioridade == 2) {
+                printf("| %-7d | %-30.30s | %-10d | %-18s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Prioridade Media");
+            } else if (nucleoAux.prioridade == 3) {
+                printf("| %-7d | %-30.30s | %-10d | %-18s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Prioridade Alta");
+            } else {
+                printf("| %-7d | %-30.30s | %-10d | %-18s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Prioridade Invalida");
+            }
+        }
+    }
+
+    linhatabela();
+}
+
 
 /*=====================================================================*/
 
@@ -401,6 +425,7 @@ int main(void){
             break;
 
         case 7:
+            prioridade();
             break;
         
         case 8:
