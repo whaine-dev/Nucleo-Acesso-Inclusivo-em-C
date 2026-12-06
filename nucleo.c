@@ -352,29 +352,30 @@ void alterar(void) {
     } while (rep == 1);
 }
 
+//========================== Função de Ítalo =====================
 void prioridade(){
-    rewind(pnucleo);       
-
-    linhatabela();
-    printf("| %-7s | %-30s | %-11s | %-18s |\n", "COD", "NOME", "MATRÌCULA", "PRIORIDADE");
-    linhatabela();
-
+       
+                linhatabela();
+                printf("| %-7s | %-30s | %-11s | %-25s |\n", "COD", "NOME", "MATRÌCULA", "PRIORIDADE");
+                linhatabela();
+    rewind(pnucleo);
     while (fread(&nucleoAux, sizeof(nucleo), 1, pnucleo) == 1) {
         if (nucleoAux.cod != 0) {
             if (nucleoAux.prioridade == 1) {
-                printf("| %-7d | %-30.30s | %-10d | %-18s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Prioridade Baixa");
+                printf("| %-7d | %-30.30s | %-10d | %-25s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Prioridade Baixa");
             } else if (nucleoAux.prioridade == 2) {
-                printf("| %-7d | %-30.30s | %-10d | %-18s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Prioridade Media");
+                printf("| %-7d | %-30.30s | %-10d | %-25s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Prioridade Media");
             } else if (nucleoAux.prioridade == 3) {
-                printf("| %-7d | %-30.30s | %-10d | %-18s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Prioridade Alta");
+                printf("| %-7d | %-30.30s | %-10d | %-25s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Prioridade Alta");
             } else {
-                printf("| %-7d | %-30.30s | %-10d | %-18s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Prioridade Invalida");
+                printf("| %-7d | %-30.30s | %-10d | %-25s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Prioridade Invalida");
             }
         }
     }
-
     linhatabela();
 }
+
+//================================================================
 
 
 /*=====================================================================*/
