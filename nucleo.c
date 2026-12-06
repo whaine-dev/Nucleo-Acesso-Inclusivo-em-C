@@ -1,5 +1,7 @@
 #include <stdio.h>
 
+int procura(int cod);
+
 typedef struct{ 
     int cod; 
     char nome[100]; 
@@ -10,7 +12,7 @@ typedef struct{
     char curso[100]; 
     char dataAbertda[11]; 
     int prioridade; 
-    char categoria[100]; 
+    int categoria; 
     int status; 
     char obs[200];
 
