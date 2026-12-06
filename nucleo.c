@@ -405,7 +405,44 @@ void prioridade(){
 }
 
 //================================================================
+//======================== Função de Felipe ======================
+void listagemStatus(void) {
+ 
+    int encontrou = 0;
+ 
+            linhatabela();
+            printf("| %-7s | %-30s | %-11s | %-25s |\n", "COD", "NOME", "MATRÌCULA", "STATUS");
+            linhatabela();
+    rewind(pnucleo);
+    while (fread(&nucleoAux, sizeof(nucleo), 1, pnucleo) == 1) {
+ 
+        if (nucleoAux.cod != 0) {
+    if (nucleoAux.status == 1) {
+        printf("| %-7d | %-30.30s | %-11d | %-25s |\n",
+            nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Recebida");
+    } else if (nucleoAux.status == 2) {
+        printf("| %-7d | %-30.30s | %-11d | %-25s |\n",
+            nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Em análise");
+    } else if (nucleoAux.status == 3) {
+        printf("| %-7d | %-30.30s | %-11d | %-25s |\n",
+            nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Em atendimento");
+    } else if (nucleoAux.status == 4) {
+        printf("| %-7d | %-30.30s | %-11d | %-25s |\n",
+            nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Concluída");
+    } else if (nucleoAux.status == 5) {
+        printf("| %-7d | %-30.30s | %-11d | %-25s |\n",
+            nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Indeferida");
+    } else {
+        printf("Status desconhecido.\n");
+    }
 
+    encontrou++;
+}  
+    }
+    if (encontrou == 0) {
+        printf("Nenhuma solicitação cadastrada.\n");
+    }
+}
 
 /*=====================================================================*/
 
