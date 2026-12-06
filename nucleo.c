@@ -26,7 +26,14 @@ void linha(void){
     for (i=1; i<=40; i++) {
         printf("=");
     }
-    
+}
+
+void linhaIndicadores(void) {
+    printf("+----------------------------------+------------+\n");
+}
+
+void linhatabela() {
+    printf("+---------+--------------------------------+------------+---------------------------+\n");
 }
 
 void cabec(void) { 
