@@ -444,6 +444,35 @@ void listagemStatus(void) {
     }
 }
 
+void indicadores(void) {
+
+    int total = 0, abertas = 0, concluidas = 0;
+    float percentual = 0.0;
+
+    rewind(pnucleo);
+    while (fread(&nucleoAux, sizeof(nucleo), 1, pnucleo) == 1) {
+        if (nucleoAux.cod != 0) {
+            total++;
+            if (nucleoAux.status >= 1 && nucleoAux.status <= 3) {
+                abertas++;
+            }
+            if (nucleoAux.status == 4) {
+                concluidas++;
+            }
+        }
+    }
+    if (total > 0) {
+        percentual = (float)concluidas / total * 100;
+    }
+    linhaIndicadores();
+    printf("| %-32s | %-10s |\n", "INDICADOR", "RESULTADO");
+    linhaIndicadores();
+    printf("| %-32s | %-10d |\n", "Total de solicitações", total);
+    printf("| %-32s | %-10d |\n", "Solicitações em aberto", abertas);
+    printf("| %-32s | %-10d |\n", "Solicitações concluídas", concluidas);
+    printf("| %-32s | %-9.2f%% |\n", "Percentual de conclusão", percentual);
+    linhaIndicadores();
+}
 /*=====================================================================*/
 
 int main(void){ 
