@@ -535,6 +535,7 @@ int main(void){
             break;
 
         case 6:
+            listagemCategoria();
             break;
 
         case 7:
@@ -542,9 +543,11 @@ int main(void){
             break;
         
         case 8:
+            listagemStatus();
             break;
         
         case 9:
+            indicadores();
             break;
 
 
