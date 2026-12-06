@@ -353,6 +353,35 @@ void alterar(void) {
 }
 
 //========================== Função de Ítalo =====================
+
+void listagemCategoria(){
+
+                linhatabela();
+                printf("| %-7s | %-30s | %-11s | %-25s |\n", "COD", "NOME", "MATRÌCULA", "CATEGORIA");
+                linhatabela();
+    rewind(pnucleo);                                        
+    while (fread(&nucleoAux, sizeof(nucleo), 1, pnucleo) == 1) {  
+        if (nucleoAux.cod != 0) {
+            if(nucleoAux.categoria == 1) {
+                printf("| %-7d | %-30.30s | %-10d | %-25s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Tecnologia assistiva");
+            } else if(nucleoAux.categoria == 2){
+                printf("| %-7d | %-30.30s | %-10d | %-26s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Acessibilidade Física");
+            } else if(nucleoAux.categoria == 3){
+                printf("| %-7d | %-30.30s | %-10d | %-26s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Material Acessível");
+            } else if(nucleoAux.categoria == 4){
+                printf("| %-7d | %-30.30s | %-10d | %-28s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Comunicação Acessível");
+            } else if(nucleoAux.categoria == 5){
+                printf("| %-7d | %-30.30s | %-10d | %-28s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Adaptação Pedagógica");
+            } else if(nucleoAux.categoria == 6){
+                printf("| %-7d | %-30.30s | %-10d | %-25s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Atendimento Especializado");
+            } else {
+                printf("Categoria inválida\n");
+            }
+        }
+    }
+    linhatabela();
+}
+
 void prioridade(){
        
                 linhatabela();
