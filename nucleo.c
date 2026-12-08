@@ -87,7 +87,7 @@ void inserir(void) {
             getchar();
 
             if(nucleoAux.tipoN <=0 || nucleoAux.tipoN >=7) {
-                printf("Opição invalida, Tente novamente!\n\n");
+                printf("Opção invalida, Tente novamente!\n\n");
             }
 
         } while (nucleoAux.tipoN < 1 || nucleoAux.tipoN > 6);
@@ -111,7 +111,7 @@ void inserir(void) {
             scanf("%d", &nucleoAux.prioridade);
 
             if(nucleoAux.prioridade <=0 || nucleoAux.prioridade >=7) {
-                printf("Opição invalida, Tente novamente\n\n!");
+                printf("Opção invalida, Tente novamente\n\n!");
             }
 
         } while (nucleoAux.prioridade < 1 || nucleoAux.prioridade > 3);
@@ -128,7 +128,7 @@ void inserir(void) {
             scanf("%d", &nucleoAux.categoria);
 
             if(nucleoAux.categoria <=0 || nucleoAux.categoria >=7) {
-                printf("Opição invalida, Tente novamente!\n\n");
+                printf("Opção invalida, Tente novamente!\n\n");
             }
 
         } while(nucleoAux.categoria < 1 || nucleoAux.categoria > 6);
@@ -145,7 +145,7 @@ void inserir(void) {
             getchar();
 
             if(nucleoAux.status <= 0 || nucleoAux.status >= 7) {
-                printf("Opição invalida, Tente Novamente!\n\n");
+                printf("Opção invalida, Tente Novamente!\n\n");
             }
         }while (nucleoAux.status < 1 || nucleoAux.status > 5);
 
@@ -239,16 +239,16 @@ void alterar(void) {
         posicao = procura(codalt);
 
         if (posicao == -1) {
-            printf("\nSolicitacao nao encontrada!\n");
+            printf("\nSolicitacão nao encontrada!\n");
         } else {
             mostre(posicao);
 
-            printf("\n\nDeseja alterar os dados desta solicitacao? (1-sim/0-nao): ");
+            printf("\n\nDeseja alterar os dados desta solicitacão? (1-sim/0-nao): ");
             scanf("%d", &conf);
 
             if (conf == 1) {
 
-                printf("\nDigite os novos dados da solicitacao\n\n");
+                printf("\nDigite os novos dados da solicitacão\n\n");
 
                 printf("Digite o codigo da solicitacao: ");
                 scanf("%d", &nucleoAux.cod);
@@ -274,17 +274,17 @@ void alterar(void) {
                     printf("5 - Comunicacao\n");
                     printf("6 - Outra\n\n");
 
-                    printf("Escolha uma opcao: ");
+                    printf("Escolha uma opcão: ");
                     scanf("%d", &nucleoAux.tipoN);
 
                     if (nucleoAux.tipoN < 1 || nucleoAux.tipoN > 6) {
-                        printf("Opcao invalida, tente novamente!\n\n");
+                        printf("Opcão invalida, tente novamente!\n\n");
                     }
 
                 } while (nucleoAux.tipoN < 1 || nucleoAux.tipoN > 6);
                 getchar();
 
-                printf("\nRecurso ou adaptacao solicitada: ");
+                printf("\nRecurso ou adaptacão solicitada: ");
                 fgets(nucleoAux.recurso, 100, stdin);
 
                 printf("Setor/curso relacionado: ");
@@ -303,7 +303,7 @@ void alterar(void) {
                     scanf("%d", &nucleoAux.prioridade);
 
                     if (nucleoAux.prioridade < 1 || nucleoAux.prioridade > 3) {
-                        printf("Opcao invalida, tente novamente!\n\n");
+                        printf("Opcão invalida, tente novamente!\n\n");
                     }
 
                 } while (nucleoAux.prioridade < 1 || nucleoAux.prioridade > 3);
@@ -321,7 +321,7 @@ void alterar(void) {
                     scanf("%d", &nucleoAux.categoria);
 
                     if (nucleoAux.categoria < 1 || nucleoAux.categoria > 6) {
-                        printf("Opcao invalida, tente novamente!\n\n");
+                        printf("Opcão invalida, tente novamente!\n\n");
                     }
 
                 } while (nucleoAux.categoria < 1 || nucleoAux.categoria > 6);
@@ -338,7 +338,7 @@ void alterar(void) {
                     scanf("%d", &nucleoAux.status);
 
                     if (nucleoAux.status < 1 || nucleoAux.status > 5) {
-                        printf("Opcao invalida, tente novamente!\n\n");
+                        printf("Opcão invalida, tente novamente!\n\n");
                     }
 
                 } while (nucleoAux.status < 1 || nucleoAux.status > 5);
@@ -355,7 +355,7 @@ void alterar(void) {
                 mostre(posicao);
 
             } else {
-                printf("\n\nAlteracao cancelada!\n\n");
+                printf("\n\nAlteracão cancelada!\n\n");
             }
         }
 
