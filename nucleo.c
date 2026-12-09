@@ -368,7 +368,43 @@ void alterar(void) {
 //========================================================================
 
 //========================== Funnção de Álvaro ==================
+#include <stdio.h>
 
+void listagemGeral() {
+        int encontrou = 0;
+    rewind(pnucleoP);
+
+    while (fread(&nucleoAux, sizeof(nucleo), 1, pnucleo) == 1) {
+
+        if (nucleoAux.cod !=0){
+
+            encontrou++;
+
+            printf("Codigo: %d \n", nucleoAux.cod);
+            printf("Nome: %s\n", nucleoAux.nome);
+            printf("Tipo de necessidade: %d\n", nucleoAux.tipoN);
+            printf("Categoria: %d\n", nucleoAux.categoria);
+            printf("Prioridade: %d\n", nucleoAux.prioridade);
+            printf("Status: %d\n", nucleoAux.status);
+  
+        }
+
+
+    }
+
+                if (encontrou ==0 ){
+            printf("Nenhuma solicitação cadastrada.\n");
+
+}
+
+            printf("\nTotal de solicitacoes: %d\n", encontrou);
+
+        }
+
+int main()
+{
+   
+}
 //================================================================
 
 //========================== Função de Ítalo =====================
