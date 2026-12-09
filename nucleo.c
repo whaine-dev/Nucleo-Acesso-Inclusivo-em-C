@@ -567,6 +567,7 @@ int main(void){
             break;
 
         case 4: 
+            listagemGeral();
             break;
 
         case 5: 
