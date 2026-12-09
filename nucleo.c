@@ -372,7 +372,7 @@ void alterar(void) {
 
 void listagemGeral() {
         int encontrou = 0;
-    rewind(pnucleoP);
+    rewind(pnucleo);
 
     while (fread(&nucleoAux, sizeof(nucleo), 1, pnucleo) == 1) {
 
