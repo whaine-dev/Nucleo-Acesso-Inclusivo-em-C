@@ -375,9 +375,7 @@ void listagemGeral() {
     rewind(pnucleo);
 
     while (fread(&nucleoAux, sizeof(nucleo), 1, pnucleo) == 1) {
-
         if (nucleoAux.cod !=0){
-
             encontrou++;
 
             printf("Codigo: %d \n", nucleoAux.cod);
@@ -388,19 +386,48 @@ void listagemGeral() {
             printf("Status: %d\n", nucleoAux.status);
   
         }
-
-
     }
 
                 if (encontrou ==0 ){
             printf("Nenhuma solicitação cadastrada.\n");
 
+        }
 }
 
-            printf("\nTotal de solicitacoes: %d\n", encontrou);
+void listagemNecessidade() {
 
+    rewind(pnucleo);
+
+    while (fread(&nucleoAux, sizeof(nucleo), 1, pnucleo) == 1) {
+
+        if (nucleoAux.cod != 0 && nucleoAux.tipoN == tipoEscolhido) {
+            encontrou++;
+            printf("Codigo: %d\n", nucleoAux.cod);
+            printf("Nome: %s\n", nucleoAux.nome);
+             if (nucleoAux.tipoN == 1){
+               printf("Tipo de necessidade: Mobilidade\n");
+           }else if (nucleoAux.tipoN == 2){
+                printf("Tipo de necessidade: Visual\n");
+           }else if (nucleoAux.tipoN == 3){
+                printf("Tipo de necessidade: Auditiva\n");
+           }else if (nucleoAux.tipoN == 4){
+                printf("Tipo de necessidade: Intelectual/Aprendizagem\n");
+           }else if (nucleoAux.tipoN == 5){
+                printf("Tipo de necessidade: Comunicacao\n");
+           }else if (nucleoAux.tipoN == 6){
+                printf("Tipo de necessidade: Outro \n");
+           }else {
+                printf("Tipo de necessidade: Invalido\n");
+           }
         }
+    }
 
+    if (encontrou == 0) {
+        printf("Nenhuma solicitacao encontrada para esse tipo.\n");
+    }
+
+    printf("\nTotal de solicitacoes: %d\n", encontrou);
+}
 //================================================================
 
 //========================== Função de Ítalo =====================
