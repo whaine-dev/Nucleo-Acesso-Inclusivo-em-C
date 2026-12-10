@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-int procura(int cod)
+int procura(int cod);
 
 typedef struct{ 
     int cod; 
