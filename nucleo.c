@@ -678,8 +678,7 @@ int main(void){
         case 9:
             indicadores();
             break;
-
-
+            
         case 0:
             break;
         
