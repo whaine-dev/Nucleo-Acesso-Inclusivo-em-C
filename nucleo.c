@@ -369,6 +369,71 @@ void alterar(void) {
     } while (rep == 1);
 }
 
+const char *textoNecessidade(int n) {
+    switch(n) {
+        case 1:
+            return "Mobilidade";
+        case 2:
+            return "Visual";
+        case 3:
+            return "Auditiva";
+        case 4:
+            return "Intelectual";
+        case 5:
+            return "Comunicação";
+        case 6:
+            return "Outra";
+        default:
+            return "Desconhecido";
+    }
+}
+const char *textoPrioridade(int p) {
+    switch(p) {
+        case 1:
+             return "Prioridade Baixa";
+        case 2:
+            return "Prioridade Media";
+        case 3:
+            return "Prioridade Alta";
+        default:
+            return "Desconhecido";
+    }
+}
+const char *textoCategoria(int c) {
+    switch(c) {
+        case 1:
+            return "Tecnologia de atendiemnto";
+        case 2:
+            return "Acessibilidade física";
+        case 3:
+            return "Material acessível";
+        case 4:
+            return "Comunicação Acessível";
+        case 5:
+            return "Adaptação Especializada";
+        case 6:
+            return "Atendiemnto Especializado";
+        default:
+            return "Desconhecido";
+    }
+}
+const char *textoStatus(int s) {
+    switch(s) {
+        case 1:
+            return "Receber";
+        case 2:
+            return "Em analise";
+        case 3:
+            return "Em atendimento";
+        case 4:
+            return "Concluida";
+        case 5:
+            return "Indefenido";
+        default:
+            return "Desconhecido";
+    }
+}
+
 //========================================================================
 
 //========================== Funnção de Álvaro ==================
@@ -597,7 +662,8 @@ int main(void){
             listagemGeral();
             break;
 
-        case 5: 
+        case 5:
+            listagemNecessidade();
             break;
 
         case 6:
