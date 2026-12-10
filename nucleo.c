@@ -437,65 +437,59 @@ const char *textoStatus(int s) {
 //========================================================================
 
 //========================== Funnção de Álvaro ==================
-#include <stdio.h>
-
 void listagemGeral() {
         int encontrou = 0;
     rewind(pnucleo);
 
+            linhaGeral();
+            printf("| %-5s | %-28s | %-20s | %-25s | %-27.27s | %-14.14s |\n",
+                   "COD", "NOME", "TIPO", "CATEGORIA", "PRIORIDADE", "STATUS");
+            linhaGeral();
+
     while (fread(&nucleoAux, sizeof(nucleo), 1, pnucleo) == 1) {
+
         if (nucleoAux.cod !=0){
             encontrou++;
 
-            printf("Codigo: %d \n", nucleoAux.cod);
-            printf("Nome: %s\n", nucleoAux.nome);
-            printf("Tipo de necessidade: %d\n", nucleoAux.tipoN);
-            printf("Categoria: %d\n", nucleoAux.categoria);
-            printf("Prioridade: %d\n", nucleoAux.prioridade);
-            printf("Status: %d\n", nucleoAux.status);
-  
+            printf("| %-5d | %-28.28s | %-20.20s | %-25.25s | %-27.27s | %-14.14s |\n", 
+                    nucleoAux.cod,
+                    nucleoAux.nome, 
+                    textoNecessidade(nucleoAux.tipoN), 
+                    textoPrioridade(nucleoAux.prioridade), 
+                    textoCategoria(nucleoAux.categoria), 
+                    textoStatus(nucleoAux.status));
         }
     }
-
-                if (encontrou ==0 ){
-            printf("Nenhuma solicitação cadastrada.\n");
-
-        }
+    linhaGeral();
 }
 
-void listagemNecessidade() {
+void listagemNecessidade(void) {
+
+    linhatabela();
+    printf("| %-7s | %-30s | %-10s | %-25s |\n", "COD", "NOME", "MATRICULA", "NECESSIDADE");
+    linhatabela();
 
     rewind(pnucleo);
-
     while (fread(&nucleoAux, sizeof(nucleo), 1, pnucleo) == 1) {
-
-        if (nucleoAux.cod != 0 && nucleoAux.tipoN == tipoEscolhido) {
-            encontrou++;
-            printf("Codigo: %d\n", nucleoAux.cod);
-            printf("Nome: %s\n", nucleoAux.nome);
-             if (nucleoAux.tipoN == 1){
-               printf("Tipo de necessidade: Mobilidade\n");
-           }else if (nucleoAux.tipoN == 2){
-                printf("Tipo de necessidade: Visual\n");
-           }else if (nucleoAux.tipoN == 3){
-                printf("Tipo de necessidade: Auditiva\n");
-           }else if (nucleoAux.tipoN == 4){
-                printf("Tipo de necessidade: Intelectual/Aprendizagem\n");
-           }else if (nucleoAux.tipoN == 5){
-                printf("Tipo de necessidade: Comunicacao\n");
-           }else if (nucleoAux.tipoN == 6){
-                printf("Tipo de necessidade: Outro \n");
-           }else {
-                printf("Tipo de necessidade: Invalido\n");
-           }
+        if (nucleoAux.cod != 0) {
+            if (nucleoAux.tipoN == 1) {
+                printf("| %-7d | %-30.30s | %-10d | %-25s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Mobilidade");
+            } else if (nucleoAux.tipoN == 2) {
+                printf("| %-7d | %-30.30s | %-10d | %-25s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Visual");
+            } else if (nucleoAux.tipoN == 3) {
+                printf("| %-7d | %-30.30s | %-10d | %-25s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Auditiva");
+            } else if (nucleoAux.tipoN == 4) {
+                printf("| %-7d | %-30.30s | %-10d | %-25s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Intelectual/Aprendizagem");
+            } else if (nucleoAux.tipoN == 5) {
+                printf("| %-7d | %-30.30s | %-10d | %-25s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Comunicacao");
+            } else if (nucleoAux.tipoN == 6) {
+                printf("| %-7d | %-30.30s | %-10d | %-25s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Outra");
+            } else {
+                printf("| %-7d | %-30.30s | %-10d | %-25s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Invalido");
+            }
         }
     }
-
-    if (encontrou == 0) {
-        printf("Nenhuma solicitacao encontrada para esse tipo.\n");
-    }
-
-    printf("\nTotal de solicitacoes: %d\n", encontrou);
+    linhatabela();
 }
 //================================================================
 
