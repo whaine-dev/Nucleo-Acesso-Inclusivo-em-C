@@ -31,18 +31,6 @@ void linha(void){
     }
 }
 
-void linhaIndicadores(void) {
-    printf("+----------------------------------+------------+\n");
-}
-
-void linhatabela() {
-    printf("+---------+--------------------------------+------------+---------------------------+\n");
-}
-
-void linhaGeral(void) {
-    printf("+-------+------------------------------+----------------------+---------------------------+------------+----------------+\n");
-}
-
 void cabec(void) { 
     linha();
     printf(" Nucleo de Acessibilidade ");
@@ -54,7 +42,6 @@ void abre_arquivo(void) {
     if (pnucleo == NULL) {
         pnucleo = fopen("nucleo.txt", "w+b");
     }
-
 }
 
 //========================== Função de Guilherme =====================
@@ -69,7 +56,6 @@ void inserir(void) {
 
         printf("Digite o nome da pessoa solicitante: ");
         fgets(nucleoAux.nome, 100, stdin);
-        nucleoAux.nome[strcspn(nucleoAux.nome, "\n")] = '\0';
 
         printf("Digite sua matricula ou identificador institucional (0 caso nao tenha): ");
         scanf("%d", &nucleoAux.mat);
@@ -262,7 +248,6 @@ void alterar(void) {
 
                 printf("Digite o nome da pessoa solicitante: ");
                 fgets(nucleoAux.nome, 100, stdin);
-                nucleoAux.nome[strcspn(nucleoAux.nome, "\n")] = '\0';
 
                 printf("Digite sua matricula ou identificador institucional (0 caso nao tenha): ");
                 scanf("%d", &nucleoAux.mat);
@@ -439,60 +424,45 @@ const char *textoStatus(int s) {
 
 //========================================================================
 
-//========================== Funnção de Álvaro ==================
+//========================== Funnção de Álvaro ===========================
 void listagemGeral() {
-        int encontrou = 0;
+        int cont = 0;
+
     rewind(pnucleo);
-
-            linhaGeral();
-            printf("| %-5s | %-28s | %-20s | %-25s | %-27.27s | %-14.14s |\n",
-                   "COD", "NOME", "TIPO", "CATEGORIA", "PRIORIDADE", "STATUS");
-            linhaGeral();
-
     while (fread(&nucleoAux, sizeof(nucleo), 1, pnucleo) == 1) {
 
         if (nucleoAux.cod !=0){
-            encontrou++;
-
-            printf("| %-5d | %-28.28s | %-20.20s | %-25.25s | %-27.27s | %-14.14s |\n", 
-                    nucleoAux.cod,
-                    nucleoAux.nome, 
-                    textoNecessidade(nucleoAux.tipoN), 
-                    textoPrioridade(nucleoAux.prioridade), 
-                    textoCategoria(nucleoAux.categoria), 
-                    textoStatus(nucleoAux.status));
+                printf("================== %d° Cliente ==================\n", cont + 1);
+                printf("Código: %d\n", nucleoAux.cod);
+                printf("Nome: %s\n", nucleoAux.nome);
+                printf("Matrícula: %d\n", nucleoAux.mat);
+                printf("Tipo de necessidade: %s\n", textoNecessidade(nucleoAux.tipoN));
+                printf("Prioridade: %s\n", textoPrioridade(nucleoAux.prioridade)); 
+                printf("Categotia: %s\n", textoCategoria(nucleoAux.categoria));
+                printf("Status: %s\n", textoStatus(nucleoAux.status));
+                printf("================================================\n\n\n");
         }
+        cont++;
     }
-    linhaGeral();
+    
 }
 
 void listagemNecessidade(void) {
-
-    linhatabela();
-    printf("| %-7s | %-30s | %-10s | %-25s |\n", "COD", "NOME", "MATRICULA", "NECESSIDADE");
-    linhatabela();
+    int cont = 0;
 
     rewind(pnucleo);
     while (fread(&nucleoAux, sizeof(nucleo), 1, pnucleo) == 1) {
         if (nucleoAux.cod != 0) {
-            if (nucleoAux.tipoN == 1) {
-                printf("| %-7d | %-30.30s | %-10d | %-25s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Mobilidade");
-            } else if (nucleoAux.tipoN == 2) {
-                printf("| %-7d | %-30.30s | %-10d | %-25s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Visual");
-            } else if (nucleoAux.tipoN == 3) {
-                printf("| %-7d | %-30.30s | %-10d | %-25s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Auditiva");
-            } else if (nucleoAux.tipoN == 4) {
-                printf("| %-7d | %-30.30s | %-10d | %-25s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Intelectual/Aprendizagem");
-            } else if (nucleoAux.tipoN == 5) {
-                printf("| %-7d | %-30.30s | %-10d | %-25s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Comunicacao");
-            } else if (nucleoAux.tipoN == 6) {
-                printf("| %-7d | %-30.30s | %-10d | %-25s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Outra");
-            } else {
-                printf("| %-7d | %-30.30s | %-10d | %-25s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Invalido");
-            }
+                printf("================== %d° Cliente ==================\n", cont + 1);
+                printf("Código: %d\n", nucleoAux.cod);
+                printf("Nome: %s\n", nucleoAux.nome);
+                printf("Matrícula: %d\n", nucleoAux.mat);
+                printf("Prioridade: %s\n", textoNecessidade(nucleoAux.tipoN)); 
+                printf("================================================\n\n\n");
         }
+        cont++;
     }
-    linhatabela();
+   
 }
 //================================================================
 
@@ -500,91 +470,56 @@ void listagemNecessidade(void) {
 
 void listagemCategoria(){
 
-                linhatabela();
-                printf("| %-7s | %-30s | %-11s | %-25s |\n", "COD", "NOME", "MATRÌCULA", "CATEGORIA");
-                linhatabela();
-    rewind(pnucleo);                                        
+    rewind(pnucleo);
+    int cont = 0;                                 
+    
     while (fread(&nucleoAux, sizeof(nucleo), 1, pnucleo) == 1) {  
         if (nucleoAux.cod != 0) {
-            if(nucleoAux.categoria == 1) {
-                printf("| %-7d | %-30.30s | %-10d | %-25s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Tecnologia assistiva");
-            } else if(nucleoAux.categoria == 2){
-                printf("| %-7d | %-30.30s | %-10d | %-26s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Acessibilidade Física");
-            } else if(nucleoAux.categoria == 3){
-                printf("| %-7d | %-30.30s | %-10d | %-26s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Material Acessível");
-            } else if(nucleoAux.categoria == 4){
-                printf("| %-7d | %-30.30s | %-10d | %-28s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Comunicação Acessível");
-            } else if(nucleoAux.categoria == 5){
-                printf("| %-7d | %-30.30s | %-10d | %-28s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Adaptação Pedagógica");
-            } else if(nucleoAux.categoria == 6){
-                printf("| %-7d | %-30.30s | %-10d | %-25s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Atendimento Especializado");
-            } else {
-                printf("Categoria inválida\n");
-            }
+                printf("================== %d° Cliente ==================\n", cont + 1);
+                printf("Código: %d\n", nucleoAux.cod);
+                printf("Nome: %s\n", nucleoAux.nome);
+                printf("Matrícula: %d\n", nucleoAux.mat);
+                printf("Categoria: %s\n", textoCategoria(nucleoAux.categoria));
+                printf("================================================\n\n\n");
         }
+        cont++;
     }
-    linhatabela();
 }
 
 void prioridade(){
-       
-                linhatabela();
-                printf("| %-7s | %-30s | %-11s | %-25s |\n", "COD", "NOME", "MATRÌCULA", "PRIORIDADE");
-                linhatabela();
+    int cont = 0; 
+
     rewind(pnucleo);
     while (fread(&nucleoAux, sizeof(nucleo), 1, pnucleo) == 1) {
         if (nucleoAux.cod != 0) {
-            if (nucleoAux.prioridade == 1) {
-                printf("| %-7d | %-30.30s | %-10d | %-25s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Prioridade Baixa");
-            } else if (nucleoAux.prioridade == 2) {
-                printf("| %-7d | %-30.30s | %-10d | %-25s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Prioridade Media");
-            } else if (nucleoAux.prioridade == 3) {
-                printf("| %-7d | %-30.30s | %-10d | %-25s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Prioridade Alta");
-            } else {
-                printf("| %-7d | %-30.30s | %-10d | %-25s |\n", nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Prioridade Invalida");
-            }
+                printf("================== %d° Cliente ==================\n", cont + 1);
+                printf("Código: %d\n", nucleoAux.cod);
+                printf("Nome: %s\n", nucleoAux.nome);
+                printf("Matrícula: %d\n", nucleoAux.mat);
+                printf("Prioridade: %s\n", textoPrioridade(nucleoAux.prioridade));
+                printf("================================================\n\n\n");  
         }
-    }
-    linhatabela();
+        cont++;
+    } 
 }
-
 //================================================================
 //======================== Função de Felipe ======================
 void listagemStatus(void) {
  
-    int encontrou = 0;
+    int cont = 0;
  
-            linhatabela();
-            printf("| %-7s | %-30s | %-11s | %-25s |\n", "COD", "NOME", "MATRÌCULA", "STATUS");
-            linhatabela();
     rewind(pnucleo);
-    while (fread(&nucleoAux, sizeof(nucleo), 1, pnucleo) == 1) {
- 
+    while (fread(&nucleoAux, sizeof(nucleo), 1, pnucleo) == 1) { 
         if (nucleoAux.cod != 0) {
-    if (nucleoAux.status == 1) {
-        printf("| %-7d | %-30.30s | %-11d | %-25s |\n",
-            nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Recebida");
-    } else if (nucleoAux.status == 2) {
-        printf("| %-7d | %-30.30s | %-11d | %-25s |\n",
-            nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Em análise");
-    } else if (nucleoAux.status == 3) {
-        printf("| %-7d | %-30.30s | %-11d | %-25s |\n",
-            nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Em atendimento");
-    } else if (nucleoAux.status == 4) {
-        printf("| %-7d | %-30.30s | %-11d | %-25s |\n",
-            nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Concluída");
-    } else if (nucleoAux.status == 5) {
-        printf("| %-7d | %-30.30s | %-11d | %-25s |\n",
-            nucleoAux.cod, nucleoAux.nome, nucleoAux.mat, "Indeferida");
-    } else {
-        printf("Status desconhecido.\n");
-    }
-
-    encontrou++;
-}  
-    }
-    if (encontrou == 0) {
-        printf("Nenhuma solicitação cadastrada.\n");
+            printf("================== %d° Cliente ==================\n", cont + 1);
+            printf("Código: %d\n", nucleoAux.cod);
+            printf("Nome: %s\n", nucleoAux.nome);
+            printf("Matrícula: %d\n", nucleoAux.mat);
+            printf("Status: %s\n", textoStatus(nucleoAux.status));
+            printf("================================================\n\n\n");
+    
+        }
+        cont++; 
     }
 }
 
@@ -608,14 +543,13 @@ void indicadores(void) {
     if (total > 0) {
         percentual = (float)concluidas / total * 100;
     }
-    linhaIndicadores();
-    printf("| %-32s | %-10s |\n", "INDICADOR", "RESULTADO");
-    linhaIndicadores();
-    printf("| %-32s | %-10d |\n", "Total de solicitações", total);
-    printf("| %-32s | %-10d |\n", "Solicitações em aberto", abertas);
-    printf("| %-32s | %-10d |\n", "Solicitações concluídas", concluidas);
-    printf("| %-32s | %-9.2f%% |\n", "Percentual de conclusão", percentual);
-    linhaIndicadores();
+   
+    printf("INDICADOR                  RESULTADO");
+    printf("Total de solicitações:        %d", total);
+    printf("Solicitações em aberto:       %d", abertas);
+    printf("Solicitações concluídas:      %d", concluidas);
+    printf("Percentual de conclusão:    %.2f", percentual);
+    
 }
 /*=====================================================================*/
 
@@ -626,7 +560,7 @@ int main(void){
 
     do{ 
         cabec();
-        printf("\n\nOpcoes: \n\n\n");
+        printf("\n\n\n\n\n");
         printf(" 1- Cadastrar solicitação\n\n");
         printf(" 2- Editar solicitação\n\n");
         printf(" 3- Remover Solicitação\n\n");
@@ -678,7 +612,6 @@ int main(void){
         case 9:
             indicadores();
             break;
-
 
         case 0:
             break;
