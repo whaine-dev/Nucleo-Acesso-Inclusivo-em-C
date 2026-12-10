@@ -262,6 +262,7 @@ void alterar(void) {
 
                 printf("Digite o nome da pessoa solicitante: ");
                 fgets(nucleoAux.nome, 100, stdin);
+                nucleoAux.nome[strcspn(nucleoAux.nome, "\n")] = '\0';
 
                 printf("Digite sua matricula ou identificador institucional (0 caso nao tenha): ");
                 scanf("%d", &nucleoAux.mat);
