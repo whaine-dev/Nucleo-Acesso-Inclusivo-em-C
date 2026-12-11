@@ -32,7 +32,7 @@ void linha(void){
 
 void cabec(void) { 
     linha();
-    printf(" Nucleo de Acessibilidade ");
+    printf(" NÚCLEO ACESSO INCLUSIVO ");
     linha();
 }
 
@@ -157,7 +157,7 @@ void inserir(void) {
 
 //========================== função de whaine ============================
 
-void mostre(int pos) {
+void leRegistro(int pos) {
  
     fseek(pnucleo, pos*sizeof(nucleo), SEEK_SET);
     fread(&nucleoAux, sizeof(nucleo), 1, pnucleo);
@@ -179,7 +179,7 @@ void remover(void) {
         printf("\nCliente não encontrado!!");
 
         else { 
-            mostre(posicao);
+            leRegistro(posicao);
             printf("\n\nDeseja remover o Cliente(1-sim/0-nao)? ");
             scanf("%d", &conf);
 
@@ -225,14 +225,14 @@ void alterar(void) {
 
         printf("\n\nAlterar dados da solicitacao\n\n");
         printf("Digite o Código da solicitacao que deseja alterar: ");
-        scanf("%d", codalt);
+        scanf("%d", &codalt);
 
         posicao = procura(codalt);
 
         if (posicao == -1) {
             printf("\nSolicitacão nao encontrada!\n");
         } else {
-            mostre(posicao);
+            leRegistro(posicao);
 
             printf("\n\nDeseja alterar os dados desta solicitacão? (1-sim/0-nao): ");
             scanf("%d", &conf);
@@ -343,7 +343,7 @@ void alterar(void) {
                 fseek(pnucleo, posicao * sizeof(nucleo), SEEK_SET);
                 fwrite(&nucleoAux, sizeof(nucleo), 1, pnucleo);
 
-                mostre(posicao);
+                leRegistro(posicao);
 
             } else {
                 printf("\n\nAlteracão cancelada!\n\n");
@@ -377,11 +377,11 @@ const char *textoNecessidade(int n) {
 const char *textoPrioridade(int p) {
     switch(p) {
         case 1:
-             return "Prioridade Baixa";
+             return "Baixa";
         case 2:
-            return "Prioridade Media";
+            return "Media";
         case 3:
-            return "Prioridade Alta";
+            return "Alta";
         default:
             return "Desconhecido";
     }
@@ -389,7 +389,7 @@ const char *textoPrioridade(int p) {
 const char *textoCategoria(int c) {
     switch(c) {
         case 1:
-            return "Tecnologia de atendiemnto";
+            return "Tecnologia assistiva";
         case 2:
             return "Acessibilidade física";
         case 3:
@@ -397,9 +397,9 @@ const char *textoCategoria(int c) {
         case 4:
             return "Comunicação Acessível";
         case 5:
-            return "Adaptação Especializada";
+            return "Adaptação pedagógica";
         case 6:
-            return "Atendiemnto Especializado";
+            return "Atendiento Especializado";
         default:
             return "Desconhecido";
     }
@@ -407,7 +407,7 @@ const char *textoCategoria(int c) {
 const char *textoStatus(int s) {
     switch(s) {
         case 1:
-            return "Receber";
+            return "Recebida";
         case 2:
             return "Em analise";
         case 3:
@@ -415,7 +415,7 @@ const char *textoStatus(int s) {
         case 4:
             return "Concluida";
         case 5:
-            return "Indefenido";
+            return "Indeferida";
         default:
             return "Desconhecido";
     }
@@ -440,8 +440,8 @@ void listagemGeral() {
                 printf("Categotia: %s\n", textoCategoria(nucleoAux.categoria));
                 printf("Status: %s\n", textoStatus(nucleoAux.status));
                 printf("================================================\n\n\n");
+                cont++;
         }
-        cont++;
     }
     
 }
@@ -458,8 +458,8 @@ void listagemNecessidade(void) {
                 printf("Matrícula: %d\n", nucleoAux.mat);
                 printf("Prioridade: %s\n", textoNecessidade(nucleoAux.tipoN)); 
                 printf("================================================\n\n\n");
+                cont++;
         }
-        cont++;
     }
    
 }
@@ -480,8 +480,8 @@ void listagemCategoria(){
                 printf("Matrícula: %d\n", nucleoAux.mat);
                 printf("Categoria: %s\n", textoCategoria(nucleoAux.categoria));
                 printf("================================================\n\n\n");
+                cont++;
         }
-        cont++;
     }
 }
 
@@ -496,9 +496,9 @@ void prioridade(){
                 printf("Nome: %s\n", nucleoAux.nome);
                 printf("Matrícula: %d\n", nucleoAux.mat);
                 printf("Prioridade: %s\n", textoPrioridade(nucleoAux.prioridade));
-                printf("================================================\n\n\n");  
+                printf("================================================\n\n\n");
+                cont++; 
         }
-        cont++;
     } 
 }
 //================================================================
@@ -516,9 +516,8 @@ void listagemStatus(void) {
             printf("Matrícula: %d\n", nucleoAux.mat);
             printf("Status: %s\n", textoStatus(nucleoAux.status));
             printf("================================================\n\n\n");
-    
+            cont++;
         }
-        cont++; 
     }
 }
 
@@ -544,10 +543,10 @@ void indicadores(void) {
     }
    
     printf("INDICADOR                  RESULTADO");
-    printf("Total de solicitações:        %d", total);
-    printf("Solicitações em aberto:       %d", abertas);
-    printf("Solicitações concluídas:      %d", concluidas);
-    printf("Percentual de conclusão:    %.2f", percentual);
+    printf("Total de solicitações:        %d\n", total);
+    printf("Solicitações em aberto:       %d\n", abertas);
+    printf("Solicitações concluídas:      %d\n", concluidas);
+    printf("Percentual de conclusão:    %.2f\n", percentual);
     
 }
 /*=====================================================================*/
