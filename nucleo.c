@@ -172,7 +172,7 @@ void inserir(void) {
 
 //========================== função de whaine ============================
 
-void mostre(int pos) {
+void leRegistro(int pos) {
  
     fseek(pnucleo, pos*sizeof(nucleo), SEEK_SET);
     fread(&nucleoAux, sizeof(nucleo), 1, pnucleo);
@@ -194,7 +194,7 @@ void remover(void) {
         printf("\nCliente não encontrado!!");
 
         else { 
-            mostre(posicao);
+            leRegistro(posicao);
             printf("\n\nDeseja remover o Cliente(1-sim/0-nao)? ");
             scanf("%d", &conf);
 
@@ -247,7 +247,7 @@ void alterar(void) {
         if (posicao == -1) {
             printf("\nSolicitacão nao encontrada!\n");
         } else {
-            mostre(posicao);
+            leRegistro(posicao);
 
             printf("\n\nDeseja alterar os dados desta solicitacão? (1-sim/0-nao): ");
             scanf("%d", &conf);
@@ -359,7 +359,7 @@ void alterar(void) {
                 fseek(pnucleo, posicao * sizeof(nucleo), SEEK_SET);
                 fwrite(&nucleoAux, sizeof(nucleo), 1, pnucleo);
 
-                mostre(posicao);
+                leRegistro(posicao);
 
             } else {
                 printf("\n\nAlteracão cancelada!\n\n");
