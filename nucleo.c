@@ -45,7 +45,7 @@ void linhaGeral(void) {
 
 void cabec(void) { 
     linha();
-    printf(" Nucleo de Acessibilidade ");
+    printf(" NÚCLEO ACESSO INCLUSIVO ");
     linha();
 }
 
@@ -240,7 +240,7 @@ void alterar(void) {
 
         printf("\n\nAlterar dados da solicitacao\n\n");
         printf("Digite o Código da solicitacao que deseja alterar: ");
-        scanf("%d", codalt);
+        scanf("%d", &codalt);
 
         posicao = procura(codalt);
 
