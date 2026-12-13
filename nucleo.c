@@ -121,8 +121,13 @@ void inserir(void) {
             if(nucleoAux.categoria < 1 || nucleoAux.categoria > 6) {
                 printf("Opção invalida, Tente novamente!\n\n");
             }
-
         } while(nucleoAux.categoria < 1 || nucleoAux.categoria > 6);
+        
+        do {
+                printf("Escolha outra categoria (0 se nao tiver): ");
+                scanf("%d", &nucleoAux.categoria2);
+            } while (nucleoAux.categoria2 < 0 || nucleoAux.categoria2 > 6 || nucleoAux.categoria2 == nucleoAux.categoria);
+
 
         do {
             printf("\n\nStatus 1 a 5");
@@ -316,6 +321,11 @@ void alterar(void) {
 
                 } while (nucleoAux.categoria < 1 || nucleoAux.categoria > 6);
 
+                do {
+                    printf("Escolha outra categoria (0 se nao tiver): ");
+                    scanf("%d", &nucleoAux.categoria2);
+                } while (nucleoAux.categoria2 < 0 || nucleoAux.categoria2 > 6 || nucleoAux.categoria2 == nucleoAux.categoria);
+                
                 do {
                     printf("\nStatus:\n");
                     printf("1 - Recebida\n");
