@@ -1,3 +1,6 @@
+<img width="480" height="268" alt="Code Developer GIF by Mavi Media" src="https://github.com/user-attachments/assets/23fc7f0b-6dad-4e61-93a0-e22d4db0fc98" />
+<img width="480" height="268" alt="Code Developer GIF by Mavi Media" src="https://github.com/user-attachments/assets/7393deb1-f4b0-497d-9fca-a0ff13fe2f92" />
+<img width="480" height="268" alt="Code Developer GIF by Mavi Media" src="https://github.com/user-attachments/assets/d56604e7-4fc6-4593-b4f8-c98ff8200318" />
 
 # MINI PROJETO
 
@@ -120,4 +123,4 @@ Permitir retornar ao menu principal após a consulta.
 | **Ítalo** | Tarefa 6 – Listagem por categoria de atendimento<br>Tarefa 7 – Listagem por prioridade |
 | **Felipe** | Tarefa 8 – Listagem por status<br>Tarefa 9 – Indicadores |
 
-
+![Programando](https://i.giphy.com/iIqmM5tTjmpOB9mpbn.gif)
