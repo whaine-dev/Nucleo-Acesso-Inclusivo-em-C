@@ -77,7 +77,7 @@ void inserir(void) {
             scanf("%d", &nucleoAux.tipoN);
             getchar();
 
-            if(nucleoAux.tipoN <=0 || nucleoAux.tipoN >=7) {
+            if(nucleoAux.tipoN < 0 || nucleoAux.tipoN > 6) {
                 printf("Opção invalida, Tente novamente!\n\n");
             }
 
@@ -101,7 +101,7 @@ void inserir(void) {
             printf("Escolha a prioridade: ");
             scanf("%d", &nucleoAux.prioridade);
 
-            if(nucleoAux.prioridade <=0 || nucleoAux.prioridade >=7) {
+            if(nucleoAux.prioridade < 0 || nucleoAux.prioridade > 3) {
                 printf("Opção invalida, Tente novamente\n\n!");
             }
 
@@ -118,7 +118,7 @@ void inserir(void) {
             printf("Escolha a Categotia:");
             scanf("%d", &nucleoAux.categoria);
 
-            if(nucleoAux.categoria <=0 || nucleoAux.categoria >=7) {
+            if(nucleoAux.categoria < 1 || nucleoAux.categoria > 6) {
                 printf("Opção invalida, Tente novamente!\n\n");
             }
 
@@ -135,7 +135,7 @@ void inserir(void) {
             scanf("%d", &nucleoAux.status);
             getchar();
 
-            if(nucleoAux.status <= 0 || nucleoAux.status >= 7) {
+            if(nucleoAux.status < 1 || nucleoAux.status > 5) {
                 printf("Opção invalida, Tente Novamente!\n\n");
             }
         }while (nucleoAux.status < 1 || nucleoAux.status > 5);
@@ -226,7 +226,6 @@ void alterar(void) {
         printf("\n\nAlterar dados da solicitacao\n\n");
         printf("Digite o Código da solicitacao que deseja alterar: ");
         scanf("%d", &codalt);
-
         posicao = procura(codalt);
 
         if (posicao == -1) {
@@ -431,7 +430,7 @@ void listagemGeral() {
     while (fread(&nucleoAux, sizeof(nucleo), 1, pnucleo) == 1) {
 
         if (nucleoAux.cod !=0){
-                printf("================== %d° Cliente ==================\n", cont + 1);
+                printf("================== %d° solicitação ==================\n", cont + 1);
                 printf("Código: %d\n", nucleoAux.cod);
                 printf("Nome: %s\n", nucleoAux.nome);
                 printf("Matrícula: %d\n", nucleoAux.mat);
@@ -452,7 +451,7 @@ void listagemNecessidade(void) {
     rewind(pnucleo);
     while (fread(&nucleoAux, sizeof(nucleo), 1, pnucleo) == 1) {
         if (nucleoAux.cod != 0) {
-                printf("================== %d° Cliente ==================\n", cont + 1);
+                printf("================== %d° solicitação ==================\n", cont + 1);
                 printf("Código: %d\n", nucleoAux.cod);
                 printf("Nome: %s\n", nucleoAux.nome);
                 printf("Matrícula: %d\n", nucleoAux.mat);
@@ -474,7 +473,7 @@ void listagemCategoria(){
     
     while (fread(&nucleoAux, sizeof(nucleo), 1, pnucleo) == 1) {  
         if (nucleoAux.cod != 0) {
-                printf("================== %d° Cliente ==================\n", cont + 1);
+                printf("================== %d° solicitação ==================\n", cont + 1);
                 printf("Código: %d\n", nucleoAux.cod);
                 printf("Nome: %s\n", nucleoAux.nome);
                 printf("Matrícula: %d\n", nucleoAux.mat);
@@ -491,7 +490,7 @@ void prioridade(){
     rewind(pnucleo);
     while (fread(&nucleoAux, sizeof(nucleo), 1, pnucleo) == 1) {
         if (nucleoAux.cod != 0) {
-                printf("================== %d° Cliente ==================\n", cont + 1);
+                printf("================== %d° solicitação ==================\n", cont + 1);
                 printf("Código: %d\n", nucleoAux.cod);
                 printf("Nome: %s\n", nucleoAux.nome);
                 printf("Matrícula: %d\n", nucleoAux.mat);
@@ -510,7 +509,7 @@ void listagemStatus(void) {
     rewind(pnucleo);
     while (fread(&nucleoAux, sizeof(nucleo), 1, pnucleo) == 1) { 
         if (nucleoAux.cod != 0) {
-            printf("================== %d° Cliente ==================\n", cont + 1);
+            printf("================== %d° solicitação ==================\n", cont + 1);
             printf("Código: %d\n", nucleoAux.cod);
             printf("Nome: %s\n", nucleoAux.nome);
             printf("Matrícula: %d\n", nucleoAux.mat);
@@ -542,7 +541,7 @@ void indicadores(void) {
         percentual = (float)concluidas / total * 100;
     }
    
-    printf("INDICADOR                  RESULTADO");
+    printf("INDICADOR                  RESULTADO\n");
     printf("Total de solicitações:        %d\n", total);
     printf("Solicitações em aberto:       %d\n", abertas);
     printf("Solicitações concluídas:      %d\n", concluidas);
