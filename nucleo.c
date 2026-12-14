@@ -68,9 +68,22 @@ void inserir(void) {
         scanf("%d", &nucleoAux.mat);
         getchar();
 
-        printf("Digite sua idade: ");
-        scanf("%d", &nucleoAux.idade);
-        getchar();
+        do{
+            printf("Faixa étaria \n");
+            printf("1- 12 a 17 anos \n");
+            printf("2- 18 a 29 anos \n");
+            printf("3- 30 a 59 anos \n");
+            printf("4- 60 mais \n");
+
+            printf("Escolha uma opção:");
+            scanf("%d", &nucleoAux.idade);
+
+            if (nucleoAux.idade <1 || nucleoAux.idade > 4){
+                printf("Opção Invalida! escolha outra \n");
+
+            }
+
+        } while (nucleoAux.idade < 1 || nucleoAux.idade > 4 );
 
         do {
             printf("\nTipo de necessidade de acessibilidade:\n");
@@ -262,9 +275,22 @@ void alterar(void) {
                 scanf("%d", &nucleoAux.mat);
                 getchar();
 
-                printf("Digite sua idade: ");
+                do{
+                printf("Faixa étaria \n");
+                printf("1- 12 a 17 anos \n");
+                printf("2- 18 a 29 anos \n");
+                printf("3- 30 a 59 anos \n");
+                printf("4- 60 mais \n");
+
+                printf("Escolha uma opção:");
                 scanf("%d", &nucleoAux.idade);
-                getchar();
+
+                if (nucleoAux.idade <1 || nucleoAux.idade > 4){
+                printf("Opção Invalida! escolha outra \n");
+
+            }
+
+        } while (nucleoAux.idade < 1 || nucleoAux.idade > 4 );
 
                 do {
                     printf("\nTipo de necessidade de acessibilidade:\n");
