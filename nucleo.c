@@ -2,11 +2,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-
 void linha(void);
 void cabec(void);
 void abre_arquivo(void);
