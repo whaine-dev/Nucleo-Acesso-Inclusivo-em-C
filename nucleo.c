@@ -574,7 +574,7 @@ int main(void){
 
     do{ 
         cabec();
-        printf("\n\n\n\n\n");
+        printf("\n\n\n");
         printf(" 1- Cadastrar solicitação\n\n");
         printf(" 2- Editar solicitação\n\n");
         printf(" 3- Remover Solicitação\n\n");
