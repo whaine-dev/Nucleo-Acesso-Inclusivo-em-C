@@ -11,7 +11,7 @@ typedef struct{
     int tipoN; 
     char recurso[100]; 
     char curso[100]; 
-    char dataAbertda[12]; 
+    char dataAberta[12]; 
     int prioridade; 
     int categoria;
     int categoria2;
@@ -98,7 +98,7 @@ void inserir(void) {
         fgets(nucleoAux.curso, 100, stdin);
 
         printf("Data de abertura (DD/MM/AAAA): ");
-        fgets(nucleoAux.dataAbertda, 11, stdin);
+        fgets(nucleoAux.dataAberta, 11, stdin);
 
         do {
             printf("\nPrioridade:\n");
@@ -251,9 +251,15 @@ void alterar(void) {
 
                 printf("\nDigite os novos dados da solicitacão\n\n");
 
-                printf("Digite o codigo da solicitacao: ");
-                scanf("%d", &nucleoAux.cod);
-                getchar();
+                do {
+                    printf("\nDigite o codigo da solicitacao: ");
+                    scanf("%d", &nucleoAux.cod);
+                    getchar();
+                    
+                if (nucleoAux.cod == 0){
+                        printf("codigo invalido, tente novamente\n ");
+                    }    
+                } while (nucleoAux.cod <= 0);
 
                 printf("Digite o nome da pessoa solicitante: ");
                 fgets(nucleoAux.nome, 100, stdin);
@@ -292,7 +298,7 @@ void alterar(void) {
                 fgets(nucleoAux.curso, 100, stdin);
 
                 printf("Data de abertura (DD/MM/AAAA): ");
-                fgets(nucleoAux.dataAbertda, 11, stdin);
+                fgets(nucleoAux.dataAberta, 11, stdin);
 
                 do {
                     printf("\nPrioridade:\n");
@@ -439,6 +445,8 @@ const char *textoStatus(int s) {
 void listagemGeral() {
         int cont = 0;
 
+    printf("\n=========== Geral ===========\n");
+
     rewind(pnucleo);
     while (fread(&nucleoAux, sizeof(nucleo), 1, pnucleo) == 1) {
 
@@ -464,6 +472,8 @@ void listagemGeral() {
 void listagemNecessidade(void) {
     int cont = 0;
 
+    printf("\n=========== Tipo de Necessidade ===========\n");
+
     rewind(pnucleo);
     while (fread(&nucleoAux, sizeof(nucleo), 1, pnucleo) == 1) {
         if (nucleoAux.cod != 0) {
@@ -482,7 +492,9 @@ void listagemNecessidade(void) {
 void listagemCategoria(){
 
     rewind(pnucleo);
-    int cont = 0;                                 
+    int cont = 0; 
+
+    printf("\n=========== Categoria ===========\n");
     
     while (fread(&nucleoAux, sizeof(nucleo), 1, pnucleo) == 1) {  
         if (nucleoAux.cod != 0) {
@@ -520,6 +532,8 @@ void prioridade(){
 void listagemStatus(void) {
  
     int cont = 0;
+
+    printf("\n=========== Prioridade ===========\n");
  
     rewind(pnucleo);
     while (fread(&nucleoAux, sizeof(nucleo), 1, pnucleo) == 1) { 
@@ -539,6 +553,8 @@ void indicadores(void) {
 
     int total = 0, abertas = 0, concluidas = 0;
     float percentual = 0.0;
+
+    printf("\n=========== Status ===========\n");
 
     rewind(pnucleo);
     while (fread(&nucleoAux, sizeof(nucleo), 1, pnucleo) == 1) {
