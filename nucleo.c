@@ -57,7 +57,6 @@ void abre_arquivo(void) {
 
 }
 
-//========================== Função de Guilherme =====================
 void inserir(void) {
 
     int rep, rep2;
@@ -168,9 +167,6 @@ void inserir(void) {
     } while (rep == 1);
 
 }
-//========================================================================
-
-//========================== função de whaine ============================
 
 void leRegistro(int pos) {
  
@@ -437,9 +433,6 @@ const char *textoStatus(int s) {
     }
 }
 
-//========================================================================
-
-//========================== Funnção de Álvaro ==================
 void listagemGeral() {
         int encontrou = 0;
     rewind(pnucleo);
@@ -494,9 +487,6 @@ void listagemNecessidade(void) {
     }
     linhatabela();
 }
-//================================================================
-
-//========================== Função de Ítalo =====================
 
 void listagemCategoria(){
 
@@ -548,8 +538,6 @@ void prioridade(){
     linhatabela();
 }
 
-//================================================================
-//======================== Função de Felipe ======================
 void listagemStatus(void) {
  
     int encontrou = 0;
@@ -617,7 +605,6 @@ void indicadores(void) {
     printf("| %-32s | %-9.2f%% |\n", "Percentual de conclusão", percentual);
     linhaIndicadores();
 }
-/*=====================================================================*/
 
 int main(void){ 
 
