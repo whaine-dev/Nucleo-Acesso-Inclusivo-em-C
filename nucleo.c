@@ -103,7 +103,7 @@ void inserir(void) {
             scanf("%d", &nucleoAux.prioridade);
 
             if(nucleoAux.prioridade < 0 || nucleoAux.prioridade > 3) {
-                printf("Opção invalida, Tente novamente\n\n!");
+                printf("Opção invalida, Tente novamente!\n\n");
             }
 
         } while (nucleoAux.prioridade < 1 || nucleoAux.prioridade > 3);
