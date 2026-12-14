@@ -50,9 +50,15 @@ void inserir(void) {
     int rep, rep2;
 
     do {
-        printf("\nDigite o codigo da solicitacao: ");
-        scanf("%d", &nucleoAux.cod);
-        getchar();
+          do {
+            printf("\nDigite o codigo da solicitacao: ");
+            scanf("%d", &nucleoAux.cod);
+            getchar();
+            
+            if (nucleoAux.cod == 0){
+                printf("codigo invalido, tente novamente");
+            }   
+         while (nucleoAux.cod != 0);
 
         printf("Digite o nome da pessoa solicitante: ");
         fgets(nucleoAux.nome, 100, stdin);
