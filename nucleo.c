@@ -241,7 +241,7 @@ void inserir(void) {
             printf("4 - Comunicação Acessível\n");
             printf("5 - Adaptação Pedagógica\n");
             printf("6 - Atendimento Especializado\n\n");
-            printf("Escolha a Categotia:");
+            printf("Escolha a Categoria:");
             scanf("%d", &nucleoAux.categoria);
             getchar();
             
