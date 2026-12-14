@@ -23,7 +23,7 @@ void listagemGeral() {
                    textoPrioridade(nucleoAux.prioridade),
                    textoStatus(nucleoAux.status));
 
-            /* segunda categoria, na linha de baixo */
+            //so para informar que essa parte é caso o solicitante escolha outra categoria
             if (nucleoAux.categoria2 != 0) {
                 printf("| %-5s | %-28s | %-20s | %-25.25s | %-10s | %-14s |\n",
                        "", "", "", textoCategoria(nucleoAux.categoria2), "", "");
