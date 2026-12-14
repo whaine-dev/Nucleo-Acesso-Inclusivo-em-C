@@ -13,7 +13,7 @@ typedef struct{
     char dataAbertda[11]; 
     int prioridade; 
     int categoria;
-    int categotia2;
+    int categoria2;
     int status; 
     char obs[200];
 
