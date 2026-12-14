@@ -12,7 +12,8 @@ typedef struct{
     char curso[100]; 
     char dataAbertda[11]; 
     int prioridade; 
-    int categoria; 
+    int categoria;
+    int categotia2
     int status; 
     char obs[200];
 
@@ -130,7 +131,7 @@ void inserir(void) {
 
 
         do {
-            printf("\n\nStatus 1 a 5");
+            printf("\n\nStatus 1 a 5\n");
             printf("1 - Recebida\n");
             printf("2 - Em análise\n");
             printf("3 - Em atedimento\n");
