@@ -10,7 +10,7 @@ typedef struct{
     int tipoN; 
     char recurso[100]; 
     char curso[100]; 
-    char dataAbertda[11]; 
+    char dataAbertda[12]; 
     int prioridade; 
     int categoria;
     int categoria2;
@@ -117,7 +117,8 @@ void inserir(void) {
             printf("6 - Atendimento Especializado\n\n");
             printf("Escolha a Categotia:");
             scanf("%d", &nucleoAux.categoria);
-
+            getchar();
+            
             if(nucleoAux.categoria < 1 || nucleoAux.categoria > 6) {
                 printf("Opção invalida, Tente novamente!\n\n");
             }
