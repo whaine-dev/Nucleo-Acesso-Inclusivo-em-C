@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 int procura(int cod);
@@ -42,6 +43,10 @@ void abre_arquivo(void) {
    pnucleo = fopen("nucleo.txt", "r+b");
     if (pnucleo == NULL) {
         pnucleo = fopen("nucleo.txt", "w+b");
+    }
+    if(pnucleo == NULL) {
+        printf("Erro ap abrir ou criar o arquivo");
+        exit(1);
     }
 }
 
