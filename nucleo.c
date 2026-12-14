@@ -55,8 +55,9 @@ void inserir(void) {
             scanf("%d", &nucleoAux.cod);
             getchar();
             
-            if (nucleoAux.cod == 0){
+        if (nucleoAux.cod == 0){
                 printf("codigo invalido, tente novamente\n ");
+            }    
             } while (nucleoAux.cod <= 0);
 
         printf("Digite o nome da pessoa solicitante: ");
