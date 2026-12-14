@@ -2,6 +2,37 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+
+void linha(void);
+void cabec(void);
+void abre_arquivo(void);
+
+void inserir(void);
+void leRegistro(int pos);
+void remover(void);
+int  procura(int cod);
+void alterar(void);
+
+const char *textoNecessidade(int n);
+const char *textoPrioridade(int p);
+const char *textoCategoria(int c);
+const char *textoStatus(int s);
+
+void listagemGeral(void);
+void listagemNecessidade(void);
+void listagemCategoria(void);
+void prioridade(void);
+void listagemStatus(void);
+void indicadores(void);
+
+
+void titulo(const char *texto);
+void pausa(void);
+
 int procura(int cod);
 
 typedef struct{ 
@@ -32,6 +63,80 @@ void linha(void){
         printf("=");
     }
 }
+
+int main(void){ 
+
+    int op;
+    abre_arquivo();
+
+    do{ 
+        cabec();
+        printf("\n\n\n");
+        printf(" 1- Cadastrar solicitação\n\n");
+        printf(" 2- Editar solicitação\n\n");
+        printf(" 3- Remover Solicitação\n\n");
+        printf(" 4- Listagem geral\n\n");
+        printf(" 5- Listagem por tipo de necessidade\n\n");
+        printf(" 6- Listagem por categoria de atendimento\n\n");
+        printf(" 7- Listagem por prioridade\n\n");
+        printf(" 8- Listagem por status\n\n");
+        printf(" 9- Consultar indicadores\n\n");
+        printf(" 0- Sair\n\n");
+        linha();
+
+        printf("\nInforme a opcao desejada: ");
+        scanf("%d", &op);
+
+        switch(op){ 
+        case 1: 
+            inserir(); 
+            break;
+
+        case 2: 
+            alterar(); 
+            break;
+
+        case 3: 
+            remover(); 
+            break;
+
+        case 4: 
+            listagemGeral();
+            break;
+
+        case 5:
+            listagemNecessidade();
+            break;
+
+        case 6:
+            listagemCategoria();
+            break;
+
+        case 7:
+            prioridade();
+            break;
+        
+        case 8:
+            listagemStatus();
+            break;
+        
+        case 9:
+            indicadores();
+            break;
+
+        case 0:
+            break;
+        
+        default: 
+            printf("\n\n\aOpcão invalida!");
+            break;
+    }
+
+    } while (op != 0);
+
+return 0;
+}
+
 
 void cabec(void) { 
     linha();
@@ -582,78 +687,4 @@ void indicadores(void) {
     printf("Solicitações em aberto:       %d\n", abertas);
     printf("Solicitações concluídas:      %d\n", concluidas);
     printf("Percentual de conclusão:    %.2f\n", percentual);
-    
-}
-
-int main(void){ 
-
-    int op;
-    abre_arquivo();
-
-    do{ 
-        cabec();
-        printf("\n\n\n");
-        printf(" 1- Cadastrar solicitação\n\n");
-        printf(" 2- Editar solicitação\n\n");
-        printf(" 3- Remover Solicitação\n\n");
-        printf(" 4- Listagem geral\n\n");
-        printf(" 5- Listagem por tipo de necessidade\n\n");
-        printf(" 6- Listagem por categoria de atendimento\n\n");
-        printf(" 7- Listagem por prioridade\n\n");
-        printf(" 8- Listagem por status\n\n");
-        printf(" 9- Consultar indicadores\n\n");
-        printf(" 0- Sair\n\n");
-        linha();
-
-        printf("\nInforme a opcao desejada: ");
-        scanf("%d", &op);
-
-        switch(op){ 
-        case 1: 
-            inserir(); 
-            break;
-
-        case 2: 
-            alterar(); 
-            break;
-
-        case 3: 
-            remover(); 
-            break;
-
-        case 4: 
-            listagemGeral();
-            break;
-
-        case 5:
-            listagemNecessidade();
-            break;
-
-        case 6:
-            listagemCategoria();
-            break;
-
-        case 7:
-            prioridade();
-            break;
-        
-        case 8:
-            listagemStatus();
-            break;
-        
-        case 9:
-            indicadores();
-            break;
-
-        case 0:
-            break;
-        
-        default: 
-            printf("\n\n\aOpcão invalida!");
-            break;
-    }
-
-    } while (op != 0);
-
-return 0;
 }
