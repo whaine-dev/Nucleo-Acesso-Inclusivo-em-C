@@ -447,7 +447,10 @@ void listagemGeral() {
                 printf("Matrícula: %d\n", nucleoAux.mat);
                 printf("Tipo de necessidade: %s\n", textoNecessidade(nucleoAux.tipoN));
                 printf("Prioridade: %s\n", textoPrioridade(nucleoAux.prioridade)); 
-                printf("Categotia: %s\n", textoCategoria(nucleoAux.categoria));
+                printf("Categoria: %s\n", textoCategoria(nucleoAux.categoria));
+                if(nucleoAux.categoria2 != 0) {
+                    printf("Categoria: %s\n", textoCategoria(nucleoAux.categoria2));
+                }
                 printf("Status: %s\n", textoStatus(nucleoAux.status));
                 printf("================================================\n\n\n");
                 cont++;
@@ -489,6 +492,9 @@ void listagemCategoria(){
                 printf("Nome: %s\n", nucleoAux.nome);
                 printf("Matrícula: %d\n", nucleoAux.mat);
                 printf("Categoria: %s\n", textoCategoria(nucleoAux.categoria));
+                if(nucleoAux.categoria2 != 0) {
+                    printf("Categoria: %s\n", textoCategoria(nucleoAux.categoria2));
+                }
                 printf("================================================\n\n\n");
                 cont++;
         }
