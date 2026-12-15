@@ -291,7 +291,6 @@ void leRegistro(int pos) {
     fseek(pnucleo, pos*sizeof(nucleo), SEEK_SET);
     fread(&nucleoAux, sizeof(nucleo), 1, pnucleo);
 }
-
 void remover(void) { 
     int codrem, op, op2, resp, posicao, mudou;
 
@@ -558,6 +557,7 @@ const char *textoNecessidade(int n) {
             return "Desconhecido";
     }
 }
+
 const char *textoPrioridade(int p) {
     switch(p) {
         case 1:
@@ -605,111 +605,245 @@ const char *textoStatus(int s) {
     }
 }
 
-void listagemGeral() {
-        int cont = 0;
+void listagemGeral(void) {
+    int cont = 0;
 
-    printf("\n=========== Geral ===========\n");
+    printf("\n=========== LISTAGEM GERAL ===========\n");
 
     rewind(pnucleo);
+
     while (fread(&nucleoAux, sizeof(nucleo), 1, pnucleo) == 1) {
 
-        if (nucleoAux.cod !=0){
-                printf("================== %d° solicitação ==================\n", cont + 1);
-                printf("Código: %d\n", nucleoAux.cod);
-                printf("Nome: %s\n", nucleoAux.nome);
-                printf("Matrícula: %d\n", nucleoAux.mat);
-                printf("Tipo de necessidade: %s\n", textoNecessidade(nucleoAux.tipoN));
-                printf("Prioridade: %s\n", textoPrioridade(nucleoAux.prioridade)); 
-                printf("Categoria: %s\n", textoCategoria(nucleoAux.categoria));
-                if(nucleoAux.categoria2 != 0) {
-                    printf("Categoria: %s\n", textoCategoria(nucleoAux.categoria2));
-                }
-                printf("Status: %s\n", textoStatus(nucleoAux.status));
-                printf("================================================\n\n\n");
-                cont++;
+        if (nucleoAux.cod != 0) {
+
+            printf("\n================== %d° SOLICITAÇÃO ==================\n", cont + 1);
+            printf("Código: %d\n", nucleoAux.cod);
+            printf("Nome: %s\n", nucleoAux.nome);
+            printf("Matrícula: %d\n", nucleoAux.mat);
+            printf("Tipo de necessidade: %s\n", textoNecessidade(nucleoAux.tipoN));
+            printf("Prioridade: %s\n", textoPrioridade(nucleoAux.prioridade));
+            printf("Categoria: %s\n", textoCategoria(nucleoAux.categoria));
+            if (nucleoAux.categoria2 != 0) {
+                printf("Categoria: %s\n", textoCategoria(nucleoAux.categoria2));
+            }
+            printf("Status: %s\n", textoStatus(nucleoAux.status));
+            printf("======================================================\n");
+
+            cont++;
         }
     }
-    
+
+    if (cont == 0) {
+        printf("\nNenhuma solicitação cadastrada.\n");
+    }
+
+    printf("\nTotal de solicitações: %d\n", cont);
 }
 
 void listagemNecessidade(void) {
     int cont = 0;
+    int tipoEscolhido;
 
-    printf("\n=========== Tipo de Necessidade ===========\n");
+    printf("\n=========== LISTAGEM POR TIPO DE NECESSIDADE ===========\n");
+    printf("1 - Mobilidade\n");
+    printf("2 - Visual\n");
+    printf("3 - Auditiva\n");
+    printf("4 - Intelectual/Aprendizagem\n");
+    printf("5 - Comunicação\n");
+    printf("6 - Outra\n");
+
+    do {
+        printf("\nEscolha o tipo de necessidade desejado: ");
+
+        if (scanf("%d", &tipoEscolhido) != 1) {
+            printf("Entrada inválida! Digite um número.\n");
+
+            while (getchar() != '\n');
+            tipoEscolhido = 0;
+        }
+
+        if (tipoEscolhido < 1 || tipoEscolhido > 6) {
+            printf("Tipo inválido! Escolha de 1 a 6.\n");
+        }
+
+    } while (tipoEscolhido < 1 || tipoEscolhido > 6);
 
     rewind(pnucleo);
+
     while (fread(&nucleoAux, sizeof(nucleo), 1, pnucleo) == 1) {
-        if (nucleoAux.cod != 0) {
-                printf("================== %d° solicitação ==================\n", cont + 1);
-                printf("Código: %d\n", nucleoAux.cod);
-                printf("Nome: %s\n", nucleoAux.nome);
-                printf("Matrícula: %d\n", nucleoAux.mat);
-                printf("Prioridade: %s\n", textoNecessidade(nucleoAux.tipoN)); 
-                printf("================================================\n\n\n");
-                cont++;
+
+        if (nucleoAux.cod != 0 && nucleoAux.tipoN == tipoEscolhido) {
+
+            printf("\n================== %d° SOLICITAÇÃO ==================\n", cont + 1);
+            printf("Código: %d\n", nucleoAux.cod);
+            printf("Nome: %s\n", nucleoAux.nome);
+            printf("Matrícula: %d\n", nucleoAux.mat);
+            printf("Tipo de necessidade: %s\n", textoNecessidade(nucleoAux.tipoN));
+            printf("======================================================\n");
+
+            cont++;
         }
     }
-   
+
+    if (cont == 0) {
+        printf("\nNenhuma solicitação encontrada nesse tipo de necessidade.\n");
+    }
+
+    printf("\nTotal de solicitações encontradas: %d\n", cont);
 }
 
-void listagemCategoria(){
+void listagemCategoria(void) {
+    int cont = 0;
+    int categoriaEscolhida;
+
+    printf("\n=========== LISTAGEM POR CATEGORIA ===========\n");
+    printf("1 - Tecnologia assistiva\n");
+    printf("2 - Acessibilidade Física\n");
+    printf("3 - Material Acessível\n");
+    printf("4 - Comunicação Acessível\n");
+    printf("5 - Adaptação Pedagógica\n");
+    printf("6 - Atendimento Especializado\n");
+
+    do {
+        printf("\nEscolha a categoria desejada: ");
+
+        if (scanf("%d", &categoriaEscolhida) != 1) {
+            printf("Entrada inválida! Digite um número.\n");
+
+            while (getchar() != '\n');
+            categoriaEscolhida = 0;
+        }
+
+        if (categoriaEscolhida < 1 || categoriaEscolhida > 6) {
+            printf("Categoria inválida! Escolha de 1 a 6.\n");
+        }
+
+    } while (categoriaEscolhida < 1 || categoriaEscolhida > 6);
 
     rewind(pnucleo);
-    int cont = 0; 
 
-    printf("\n=========== Categoria ===========\n");
-    
-    while (fread(&nucleoAux, sizeof(nucleo), 1, pnucleo) == 1) {  
-        if (nucleoAux.cod != 0) {
-                printf("================== %d° solicitação ==================\n", cont + 1);
-                printf("Código: %d\n", nucleoAux.cod);
-                printf("Nome: %s\n", nucleoAux.nome);
-                printf("Matrícula: %d\n", nucleoAux.mat);
-                printf("Categoria: %s\n", textoCategoria(nucleoAux.categoria));
-                if(nucleoAux.categoria2 != 0) {
-                    printf("Categoria: %s\n", textoCategoria(nucleoAux.categoria2));
-                }
-                printf("================================================\n\n\n");
-                cont++;
+    while (fread(&nucleoAux, sizeof(nucleo), 1, pnucleo) == 1) {
+
+        if (nucleoAux.cod != 0 &&
+            (nucleoAux.categoria == categoriaEscolhida ||
+             nucleoAux.categoria2 == categoriaEscolhida)) {
+
+            printf("\n================== %d° SOLICITAÇÃO ==================\n", cont + 1);
+            printf("Código: %d\n", nucleoAux.cod);
+            printf("Nome: %s\n", nucleoAux.nome);
+            printf("Matrícula: %d\n", nucleoAux.mat);
+            printf("Categoria: %s\n", textoCategoria(categoriaEscolhida));
+            printf("======================================================\n");
+
+            cont++;
         }
     }
-}
 
-void prioridade(){
-    int cont = 0; 
+    if (cont == 0) {
+        printf("\nNenhuma solicitação encontrada nessa categoria.\n");
+    }
+
+    printf("\nTotal de solicitações encontradas: %d\n", cont);
+} 
+
+void prioridade(void) {
+    int cont = 0;
+    int prioridadeEscolhida;
+
+    printf("\n=========== LISTAGEM POR PRIORIDADE ===========\n");
+    printf("1 - Baixa\n");
+    printf("2 - Média\n");
+    printf("3 - Alta\n");
+
+    do {
+        printf("\nEscolha a prioridade desejada: ");
+
+        if (scanf("%d", &prioridadeEscolhida) != 1) {
+            printf("Entrada inválida! Digite um número.\n");
+
+            while (getchar() != '\n');
+            prioridadeEscolhida = 0;
+        }
+
+        if (prioridadeEscolhida < 1 || prioridadeEscolhida > 3) {
+            printf("Prioridade inválida! Escolha de 1 a 3.\n");
+        }
+
+    } while (prioridadeEscolhida < 1 || prioridadeEscolhida > 3);
 
     rewind(pnucleo);
+
     while (fread(&nucleoAux, sizeof(nucleo), 1, pnucleo) == 1) {
-        if (nucleoAux.cod != 0) {
-                printf("================== %d° solicitação ==================\n", cont + 1);
-                printf("Código: %d\n", nucleoAux.cod);
-                printf("Nome: %s\n", nucleoAux.nome);
-                printf("Matrícula: %d\n", nucleoAux.mat);
-                printf("Prioridade: %s\n", textoPrioridade(nucleoAux.prioridade));
-                printf("================================================\n\n\n");
-                cont++; 
+
+        if (nucleoAux.cod != 0 && nucleoAux.prioridade == prioridadeEscolhida) {
+
+            printf("\n================== %d° SOLICITAÇÃO ==================\n", cont + 1);
+            printf("Código: %d\n", nucleoAux.cod);
+            printf("Nome: %s\n", nucleoAux.nome);
+            printf("Matrícula: %d\n", nucleoAux.mat);
+            printf("Prioridade: %s\n", textoPrioridade(nucleoAux.prioridade));
+            printf("======================================================\n");
+
+            cont++;
         }
-    } 
+    }
+
+    if (cont == 0) {
+        printf("\nNenhuma solicitação encontrada com essa prioridade.\n");
+    }
+
+    printf("\nTotal de solicitações encontradas: %d\n", cont);
 }
 
 void listagemStatus(void) {
- 
     int cont = 0;
+    int statusEscolhido;
 
-    printf("\n=========== Prioridade ===========\n");
- 
+    printf("\n=========== LISTAGEM POR STATUS ===========\n");
+    printf("1 - Recebida\n");
+    printf("2 - Em análise\n");
+    printf("3 - Em atendimento\n");
+    printf("4 - Concluída\n");
+    printf("5 - Indeferida\n");
+
+    do {
+        printf("\nEscolha o status desejado: ");
+
+        if (scanf("%d", &statusEscolhido) != 1) {
+            printf("Entrada inválida! Digite um número.\n");
+
+            while (getchar() != '\n');
+            statusEscolhido = 0;
+        }
+
+        if (statusEscolhido < 1 || statusEscolhido > 5) {
+            printf("Status inválido! Escolha de 1 a 5.\n");
+        }
+
+    } while (statusEscolhido < 1 || statusEscolhido > 5);
+
     rewind(pnucleo);
-    while (fread(&nucleoAux, sizeof(nucleo), 1, pnucleo) == 1) { 
-        if (nucleoAux.cod != 0) {
-            printf("================== %d° solicitação ==================\n", cont + 1);
+
+    while (fread(&nucleoAux, sizeof(nucleo), 1, pnucleo) == 1) {
+
+        if (nucleoAux.cod != 0 && nucleoAux.status == statusEscolhido) {
+
+            printf("\n================== %d° SOLICITAÇÃO ==================\n", cont + 1);
             printf("Código: %d\n", nucleoAux.cod);
             printf("Nome: %s\n", nucleoAux.nome);
             printf("Matrícula: %d\n", nucleoAux.mat);
             printf("Status: %s\n", textoStatus(nucleoAux.status));
-            printf("================================================\n\n\n");
+            printf("======================================================\n");
+
             cont++;
         }
     }
+
+    if (cont == 0) {
+        printf("\nNenhuma solicitação encontrada com esse status.\n");
+    }
+
+    printf("\nTotal de solicitações encontradas: %d\n", cont);
 }
 
 void indicadores(void) {
