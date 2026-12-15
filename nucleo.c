@@ -293,38 +293,97 @@ void leRegistro(int pos) {
 }
 
 void remover(void) { 
-    int matrem, conf, resp, posicao;
+    int codrem, op, op2, resp, posicao, mudou;
 
-    nucleoNulo.cod = 0;
-
-    do{ 
+    do {
         cabec();
-        printf("\n\nRemover Cliente\n\n\n");
-        printf("Digite o Código do cliente ");
-        scanf("%d", &matrem);
-        posicao = procura(matrem);
+        printf("\n\nRemover dados da solicitação\n\n");
+        printf("Digite o código da solicitação: ");
+        scanf("%d", &codrem);
+        posicao = procura(codrem);
 
-        if (posicao == -1)
-        printf("\nCliente não encontrado!!");
-
-        else { 
+        if (posicao == -1) {
+            printf("\nSolicitação não encontrada!\n");
+        } else {
             leRegistro(posicao);
-            printf("\n\nDeseja remover o Cliente(1-sim/0-nao)? ");
-            scanf("%d", &conf);
+            printf("\nSolicitação encontrada: %05d - %s\n", nucleoAux.cod, nucleoAux.nome);
 
-            if (conf == 1){ 
-                fseek(pnucleo,posicao*sizeof(nucleo),SEEK_SET);
-                fwrite ( &nucleoNulo,sizeof(nucleo), 1, pnucleo);
-                printf("\n\nCliente removido com sucesso!");
+            mudou = 0;
+
+            printf("\nO que deseja remover?\n\n");
+            printf("1 - Tipo de necessidade\n");
+            printf("2 - Categoria\n");
+            printf("3 - Prioridade\n");
+            printf("4 - Status\n");
+            printf("0 - Cancelar\n\n");
+            printf("Escolha: ");
+            scanf("%d", &op);
+
+            switch (op) {
+                case 1:
+                    nucleoAux.tipoN = 0;
+                    mudou = 1;
+                    break;
+
+                case 2:
+                    printf("\nQual categoria deseja remover?\n\n");
+                    printf("1 - A primeira: %s\n", textoCategoria(nucleoAux.categoria));
+                    printf("2 - A segunda\n");
+                    printf("3 - As duas\n");
+                    printf("0 - Cancelar\n\n");
+                    printf("Escolha: ");
+                    scanf("%d", &op2);
+
+                    if (op2 == 1) {
+                        // se existir a segunda, ela passa a ser a principal
+                        if (nucleoAux.categoria2 != 0) {
+                            nucleoAux.categoria = nucleoAux.categoria2;
+                            nucleoAux.categoria2 = 0;
+                        } else {
+                            nucleoAux.categoria = 0;
+                        }
+                        mudou = 1;
+                    } else if (op2 == 2) {
+                        if (nucleoAux.categoria2 == 0) {
+                            printf("\nEssa solicitação não tem segunda categoria!\n");
+                        } else {
+                            nucleoAux.categoria2 = 0;
+                            mudou = 1;
+                        }
+                    } else if (op2 == 3) {
+                        nucleoAux.categoria = 0;
+                        nucleoAux.categoria2 = 0;
+                        mudou = 1;
+                    }
+                    break;
+
+                case 3:
+                    nucleoAux.prioridade = 0;
+                    mudou = 1;
+                    break;
+
+                case 4:
+                    nucleoAux.status = 0;
+                    mudou = 1;
+                    break;
+
+                default:
+                    break;
             }
-                else
-                printf("\nRemocão cancelada!");
+
+            if (mudou == 1) {
+                fseek(pnucleo, posicao * sizeof(nucleo), SEEK_SET);
+                fwrite(&nucleoAux, sizeof(nucleo), 1, pnucleo);
+                printf("\nDado removido com sucesso!\n");
+            } else {
+                printf("\nNenhuma remoção feita.\n");
+            }
         }
 
-        printf("\n\n\nDeseja remover outro(1-sim/0-nao)? ");
+        printf("\nDeseja remover outro dado (1-sim/0-nao)? ");
         scanf("%d", &resp);
 
-    } while (resp ==1);
+    } while (resp == 1);
 }
 
 int procura(int cod) {
@@ -347,161 +406,135 @@ int procura(int cod) {
 }
 
 void alterar(void) {
-    int codalt, conf, rep, posicao;
+    int codalt, op, op2, nova, i, rep, posicao, mudou;
 
     do {
         cabec();
 
-        printf("\n\nAlterar dados da solicitacao\n\n");
-        printf("Digite o Código da solicitacao que deseja alterar: ");
+        printf("\n\nAlterar dados da solicitação\n\n");
+        printf("Digite o código da solicitação que deseja alterar: ");
         scanf("%d", &codalt);
         posicao = procura(codalt);
 
         if (posicao == -1) {
-            printf("\nSolicitacão nao encontrada!\n");
+            printf("\nSolicitação não encontrada!\n");
         } else {
             leRegistro(posicao);
+            printf("\nSolicitação encontrada: %05d - %s\n", nucleoAux.cod, nucleoAux.nome);
 
-            printf("\n\nDeseja alterar os dados desta solicitacão? (1-sim/0-nao): ");
-            scanf("%d", &conf);
+            mudou = 0;
 
-            if (conf == 1) {
+            printf("\nO que deseja alterar?\n\n");
+            printf("1 - Tipo de necessidade\n");
+            printf("2 - Categoria\n");
+            printf("3 - Prioridade\n");
+            printf("4 - Status\n");
+            printf("0 - Cancelar\n\n");
+            printf("Escolha: ");
+            scanf("%d", &op);
 
-                printf("\nDigite os novos dados da solicitacão\n\n");
+            switch (op) {
+                case 1:
+                    do {
+                        printf("\nTipo de necessidade:\n");
+                        for (i = 1; i <= 6; i++)
+                            printf("%d - %s\n", i, textoNecessidade(i));
+                        printf("Escolha o novo tipo: ");
+                        scanf("%d", &nucleoAux.tipoN);
 
-                do {
-                    printf("\nDigite o codigo da solicitacao: ");
-                    scanf("%d", &nucleoAux.cod);
-                    getchar();
-                    
-                if (nucleoAux.cod == 0){
-                        printf("codigo invalido, tente novamente\n ");
-                    }    
-                } while (nucleoAux.cod <= 0);
+                        if (nucleoAux.tipoN < 1 || nucleoAux.tipoN > 6)
+                            printf("Opção inválida, tente novamente!\n");
 
-                printf("Digite o nome da pessoa solicitante: ");
-                fgets(nucleoAux.nome, 100, stdin);
+                    } while (nucleoAux.tipoN < 1 || nucleoAux.tipoN > 6);
+                    mudou = 1;
+                    break;
 
-                printf("Digite sua matricula ou identificador institucional (0 caso nao tenha): ");
-                scanf("%d", &nucleoAux.mat);
-                getchar();
+                case 2:
+                    printf("\nQual categoria deseja alterar?\n\n");
+                    printf("1 - A primeira: %s\n", textoCategoria(nucleoAux.categoria));
+                    printf("2 - A segunda\n");
+                    printf("3 - As duas\n");
+                    printf("0 - Cancelar\n\n");
+                    printf("Escolha: ");
+                    scanf("%d", &op2);
 
-                do{
-                    printf("Faixa étaria \n");
-                    printf("1- 12 a 17 anos \n");
-                    printf("2- 18 a 29 anos \n");
-                    printf("3- 30 a 59 anos \n");
-                    printf("4- 60 mais \n");
-        
-                    printf("Escolha uma opção:");
-                    scanf("%d", &nucleoAux.idade);
-    
-                if (nucleoAux.idade <1 || nucleoAux.idade > 4){
-                    printf("Opção Invalida! escolha outra \n");
-                }
+                    if (op2 == 1 || op2 == 3) {
+                        do {
+                            printf("\nCategoria de atendimento:\n");
+                            for (i = 1; i <= 6; i++)
+                                printf("%d - %s\n", i, textoCategoria(i));
+                            printf("Escolha a nova primeira categoria: ");
+                            scanf("%d", &nova);
 
-                }while (nucleoAux.idade < 1 || nucleoAux.idade > 4 );
+                            if (nova < 1 || nova > 6 || nova == nucleoAux.categoria2)
+                                printf("Opção inválida, tente novamente!\n");
 
-                do {
-                    printf("\nTipo de necessidade de acessibilidade:\n");
-                    printf("1 - Mobilidade\n");
-                    printf("2 - Visual\n");
-                    printf("3 - Auditiva\n");
-                    printf("4 - Intelectual/Aprendizagem\n");
-                    printf("5 - Comunicacao\n");
-                    printf("6 - Outra\n\n");
-
-                    printf("Escolha uma opcão: ");
-                    scanf("%d", &nucleoAux.tipoN);
-
-                    if (nucleoAux.tipoN < 1 || nucleoAux.tipoN > 6) {
-                        printf("Opcão invalida, tente novamente!\n\n");
+                        } while (nova < 1 || nova > 6 || nova == nucleoAux.categoria2);
+                        nucleoAux.categoria = nova;
+                        mudou = 1;
                     }
 
-                } while (nucleoAux.tipoN < 1 || nucleoAux.tipoN > 6);
-                getchar();
+                    if (op2 == 2 || op2 == 3) {
+                        do {
+                            printf("\nCategoria de atendimento:\n");
+                            for (i = 1; i <= 6; i++)
+                                printf("%d - %s\n", i, textoCategoria(i));
+                            printf("Escolha a nova segunda categoria (0 para nenhuma): ");
+                            scanf("%d", &nova);
 
-                printf("\nRecurso ou adaptacão solicitada: ");
-                fgets(nucleoAux.recurso, 100, stdin);
+                            if (nova < 0 || nova > 6 || (nova != 0 && nova == nucleoAux.categoria))
+                                printf("Opção inválida, tente novamente!\n");
 
-                printf("Setor/curso relacionado: ");
-                fgets(nucleoAux.curso, 100, stdin);
-
-                printf("Data de abertura (DD/MM/AAAA): ");
-                fgets(nucleoAux.dataAberta, 11, stdin);
-
-                do {
-                    printf("\nPrioridade:\n");
-                    printf("1 - Baixa\n");
-                    printf("2 - Media\n");
-                    printf("3 - Alta\n");
-
-                    printf("Escolha a prioridade: ");
-                    scanf("%d", &nucleoAux.prioridade);
-
-                    if (nucleoAux.prioridade < 1 || nucleoAux.prioridade > 3) {
-                        printf("Opcão invalida, tente novamente!\n\n");
+                        } while (nova < 0 || nova > 6 || (nova != 0 && nova == nucleoAux.categoria));
+                        nucleoAux.categoria2 = nova;
+                        mudou = 1;
                     }
+                    break;
 
-                } while (nucleoAux.prioridade < 1 || nucleoAux.prioridade > 3);
+                case 3:
+                    do {
+                        printf("\nPrioridade:\n");
+                        for (i = 1; i <= 3; i++)
+                            printf("%d - %s\n", i, textoPrioridade(i));
+                        printf("Escolha a nova prioridade: ");
+                        scanf("%d", &nucleoAux.prioridade);
 
-                do {
-                    printf("\nCategoria de atendimento:\n");
-                    printf("1 - Tecnologia assistiva\n");
-                    printf("2 - Acessibilidade Fisica\n");
-                    printf("3 - Material Acessivel\n");
-                    printf("4 - Comunicacao Acessivel\n");
-                    printf("5 - Adaptacao Pedagogica\n");
-                    printf("6 - Atendimento Especializado\n\n");
+                        if (nucleoAux.prioridade < 1 || nucleoAux.prioridade > 3)
+                            printf("Opção inválida, tente novamente!\n");
 
-                    printf("Escolha a categoria: ");
-                    scanf("%d", &nucleoAux.categoria);
+                    } while (nucleoAux.prioridade < 1 || nucleoAux.prioridade > 3);
+                    mudou = 1;
+                    break;
 
-                    if (nucleoAux.categoria < 1 || nucleoAux.categoria > 6) {
-                        printf("Opcão invalida, tente novamente!\n\n");
-                    }
+                case 4:
+                    do {
+                        printf("\nStatus:\n");
+                        for (i = 1; i <= 5; i++)
+                            printf("%d - %s\n", i, textoStatus(i));
+                        printf("Escolha o novo status: ");
+                        scanf("%d", &nucleoAux.status);
 
-                } while (nucleoAux.categoria < 1 || nucleoAux.categoria > 6);
+                        if (nucleoAux.status < 1 || nucleoAux.status > 5)
+                            printf("Opção inválida, tente novamente!\n");
 
-                do {
-                    printf("Escolha outra categoria (0 se nao tiver): ");
-                    scanf("%d", &nucleoAux.categoria2);
-                } while (nucleoAux.categoria2 < 0 || nucleoAux.categoria2 > 6 || nucleoAux.categoria2 == nucleoAux.categoria);
-                
-                do {
-                    printf("\nStatus:\n");
-                    printf("1 - Recebida\n");
-                    printf("2 - Em analise\n");
-                    printf("3 - Em atendimento\n");
-                    printf("4 - Concluida\n");
-                    printf("5 - Indeferida\n\n");
+                    } while (nucleoAux.status < 1 || nucleoAux.status > 5);
+                    mudou = 1;
+                    break;
 
-                    printf("Escolha o status: ");
-                    scanf("%d", &nucleoAux.status);
+                default:
+                    break;
+            }
 
-                    if (nucleoAux.status < 1 || nucleoAux.status > 5) {
-                        printf("Opcão invalida, tente novamente!\n\n");
-                    }
-
-                } while (nucleoAux.status < 1 || nucleoAux.status > 5);
-                getchar();
-
-                printf("\nObservacao do andamento: ");
-                fgets(nucleoAux.obs, 200, stdin);
-
-                printf("\nDados alterados com sucesso!\n\n");
-
+            if (mudou == 1) {
                 fseek(pnucleo, posicao * sizeof(nucleo), SEEK_SET);
                 fwrite(&nucleoAux, sizeof(nucleo), 1, pnucleo);
-
-                leRegistro(posicao);
-
+                printf("\nDado alterado com sucesso!\n");
             } else {
-                printf("\n\nAlteracão cancelada!\n\n");
+                printf("\nNenhuma alteração feita.\n");
             }
         }
 
-        printf("\nDeseja atualizar outra solicitacao? (1-sim/0-nao): ");
+        printf("\nDeseja alterar outro dado (1-sim/0-nao)? ");
         scanf("%d", &rep);
 
     } while (rep == 1);
