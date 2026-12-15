@@ -681,7 +681,7 @@ void listagemStatus(void) {
 
 void indicadores(void) {
 
-    int total = 0, abertas = 0, concluidas = 0;
+    int total = 0, abertas = 0, concluidas = 0, indeferidas = 0;
     float percentual = 0.0;
 
     printf("\n=========== Status ===========\n");
@@ -696,15 +696,19 @@ void indicadores(void) {
             if (nucleoAux.status == 4) {
                 concluidas++;
             }
+            if (nucleoAux.status == 5){
+                indeferidas++;
+            }
         }
     }
     if (total > 0) {
-        percentual = (float)concluidas / total * 100;
+        percentual = (float)concluidas / total * 100;   
     }
    
     printf("INDICADOR                  RESULTADO\n");
     printf("Total de solicitações:        %d\n", total);
     printf("Solicitações em aberto:       %d\n", abertas);
     printf("Solicitações concluídas:      %d\n", concluidas);
+    printf("Solicitações indeferidas:      %d\n", indeferidas);
     printf("Percentual de conclusão:    %.2f\n", percentual);
 }
