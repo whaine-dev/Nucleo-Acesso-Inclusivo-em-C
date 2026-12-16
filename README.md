@@ -10,6 +10,7 @@
 **Professor:** Ameliara Freire Santos
 
 ## 1. Desenvolva um programa em linguagem C
+![C](https://img.shields.io/badge/C-%2300599C.svg?style=for-the-badge&logo=c&logoColor=white)
 
 Desenvolva um programa em linguagem C para auxiliar o Núcleo Acesso Inclusivo a organizar o cadastro e o acompanhamento de solicitações de acessibilidade e inclusão. O sistema deverá registrar as solicitações, acompanhar seu status e gerar listagens para apoiar o atendimento às pessoas atendidas pela instituição.
 
